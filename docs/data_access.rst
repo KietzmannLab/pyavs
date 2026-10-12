@@ -10,13 +10,13 @@ Data Access
 
 .. _data-access-available-now:
 
-On-Demand Access via AWS
+Public Access via AWS
 ---------------------------------------------
 
 The release bucket ``kietzmannlab-avs`` (region ``us-west-2``) is public-read on Amazon S3, as
-part of the `AWS Open Data Sponsorship Program <https://aws.amazon.com/opendata/>`_ (its
-Registry of Open Data listing is pending review; the bucket itself is fully live and usable
-regardless of that listing's status). It holds the complete released dataset -- all 5 subjects,
+part of the `AWS Open Data Sponsorship Program <https://aws.amazon.com/opendata/>`_ and listed
+on the `Registry of Open Data on AWS <https://registry.opendata.aws/avs/>`_. It holds the
+complete released dataset -- all 5 subjects,
 all 10 sessions each -- raw MEG, Maxwell-filtered MEG, raw and preprocessed eye tracking,
 fixation- and saccade-locked epochs, and the experiment/behavioural logs, plus the scene-image
 licence table and the full epoch catalog.
@@ -65,10 +65,9 @@ registration, and no full-tree download required, since :func:`pyavs.open_remote
 supports fetching exactly the subjects/sessions/files you need.
 
 The dataset is part of the `AWS Open Data Sponsorship Program
-<https://aws.amazon.com/opendata/>`_; its listing on the `Registry of Open Data on AWS
-<https://registry.opendata.aws/>`_ is pending review and will become the citable reference
-point for the dataset going forward once merged (alongside the dataset paper itself -- see
-:doc:`reference/citation`).
+<https://aws.amazon.com/opendata/>`_, listed on the `Registry of Open Data on AWS
+<https://registry.opendata.aws/avs/>`_ -- the citable reference point for the dataset going
+forward, alongside the dataset paper itself (see :doc:`reference/citation`).
 
 The shipped ``manifest.tsv`` (see :doc:`dataset/overview`) maps 1:1 onto the S3 object keys,
 which makes it a convenient driver for a scripted, resumable ``aws s3 cp``/``sync`` download of

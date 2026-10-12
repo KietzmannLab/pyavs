@@ -6,25 +6,30 @@ Dataset Paper
 
 If you use the AVS dataset or pyAVS in your research, please cite the dataset paper:
 
-    Sulewski, P., Amme, C., König, P., Hebart, M. N., & Kietzmann, T. C. *Active Visual
-    Semantics: A large-scale MEG and eye-tracking dataset for understanding visual
-    intelligence in action.* Manuscript in preparation.
+    Sulewski, P., Amme, C., König, P., Hebart, M. N., & Kietzmann, T. C. (2026). *Active
+    Visual Semantics: A large-scale MEG and eye-tracking dataset for understanding visual
+    intelligence in action.* arXiv:2609.01055 [q-bio.NC].
+    https://doi.org/10.48550/arXiv.2609.01055
 
 .. code-block:: bibtex
 
-   @article{sulewski_avs_inprep,
-     author  = {Sulewski, Philip and Amme, Carmen and K{\"o}nig, Peter and
-                Hebart, Martin N. and Kietzmann, Tim C.},
-     title   = {Active Visual Semantics: A large-scale {MEG} and eye-tracking
-                dataset for understanding visual intelligence in action},
-     note    = {Manuscript in preparation},
+   @misc{sulewski2026avs,
+     author        = {Sulewski, Philip and Amme, Carmen and K{\"o}nig, Peter and
+                      Hebart, Martin N. and Kietzmann, Tim C.},
+     title         = {Active Visual Semantics: A large-scale {MEG} and eye-tracking
+                      dataset for understanding visual intelligence in action},
+     year          = {2026},
+     eprint        = {2609.01055},
+     archivePrefix = {arXiv},
+     primaryClass  = {q-bio.NC},
+     doi           = {10.48550/arXiv.2609.01055},
+     url           = {https://arxiv.org/abs/2609.01055},
    }
 
 .. note::
 
-   **TODO (pending publication):** DOI, journal/venue, and publication year will be added
-   here once the manuscript is published. If you're citing this dataset before then, please
-   check for an updated reference.
+   This is currently a preprint (arXiv:2609.01055). If a peer-reviewed version is published
+   later with a different venue/DOI, this page will be updated to point to it.
 
 Software
 ------------

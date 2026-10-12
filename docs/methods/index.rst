@@ -3,12 +3,13 @@ Methods
 
 .. important::
 
-   These pages summarize the Methods section of the AVS dataset manuscript, currently in
-   preparation: Sulewski, Amme, König, Hebart & Kietzmann, *"Active Visual Semantics: A
-   large-scale MEG and eye-tracking dataset for understanding visual intelligence in
-   action"* (in prep.). Figures cited here are taken directly from that manuscript. They will
-   be updated (and a DOI added, see :doc:`../reference/citation`) once the manuscript is
-   published -- treat this as a working summary, not a substitute for the published paper.
+   These pages summarize the Methods section of the AVS dataset paper: Sulewski, Amme,
+   König, Hebart & Kietzmann (2026), *"Active Visual Semantics: A large-scale MEG and
+   eye-tracking dataset for understanding visual intelligence in action"*, currently
+   available as a preprint (arXiv:2609.01055, see :doc:`../reference/citation`). Figures
+   cited here are taken directly from that paper. If a peer-reviewed version is published
+   later, this page will be updated to match -- treat this as a working summary, not a
+   substitute for the published paper.
 
 .. toctree::
    :maxdepth: 1

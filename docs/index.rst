@@ -1,14 +1,6 @@
 pyAVS
 =========
 
-.. image:: https://badge.fury.io/py/pyavs.svg
-   :target: https://badge.fury.io/py/pyavs
-   :alt: PyPI version
-
-.. image:: https://readthedocs.org/projects/pyavs/badge/?version=latest
-   :target: https://pyavs.readthedocs.io/en/latest/?badge=latest
-   :alt: Documentation Status
-
 .. image:: https://img.shields.io/badge/License-MIT-yellow.svg
    :target: https://opensource.org/licenses/MIT
    :alt: License: MIT
@@ -28,9 +20,9 @@ What Is AVS?
 
 .. note::
 
-   AVS is described in a manuscript currently in preparation (Sulewski, Amme, König,
-   Hebart & Kietzmann) -- see :doc:`reference/citation`. The summary below is drawn from
-   that manuscript's abstract.
+   AVS is described in Sulewski, Amme, König, Hebart & Kietzmann (2026), currently available
+   as a preprint (arXiv:2609.01055) -- see :doc:`reference/citation`. The summary below is
+   drawn from that paper's abstract.
 
 Unlike existing neuroimaging datasets that rely on passive viewing with enforced central
 fixation, AVS captures brain activity during active scene exploration, including
@@ -46,7 +38,7 @@ precise cross-session source reconstruction.
    :width: 100%
 
    Dataset design combining MEG recordings and eye tracking with natural scene understanding.
-   Adapted from Sulewski et al., 2025.
+   Adapted from Sulewski et al., 2026.
 
 Getting Started
 --------------------
@@ -84,9 +76,9 @@ Citation
 
 If you use the AVS dataset or pyAVS, please cite the dataset paper:
 
-    Sulewski, P., Amme, C., König, P., Hebart, M. N., & Kietzmann, T. C. *Active Visual
-    Semantics: A large-scale MEG and eye-tracking dataset for understanding visual
-    intelligence in action.* Manuscript in preparation.
+    Sulewski, P., Amme, C., König, P., Hebart, M. N., & Kietzmann, T. C. (2026). *Active
+    Visual Semantics: A large-scale MEG and eye-tracking dataset for understanding visual
+    intelligence in action.* arXiv:2609.01055 [q-bio.NC].
 
 See :doc:`reference/citation` for the full citation, BibTeX, and how to cite the software.
 
