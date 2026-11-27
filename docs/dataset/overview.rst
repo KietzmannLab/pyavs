@@ -19,8 +19,7 @@ Top-Level Layout
 
    avs-public/
    ├── manifest.tsv                       # every file: category, path, size
-   ├── stimuli/
-   │   ├── images/                        # 4,080 scene JPEGs
+   ├── stimuli/                           # no scene JPEGs -- see "Stimuli" below
    │   ├── annotations/
    │   │   ├── coco_objects/              # MS-COCO instance masks, per scene
    │   │   └── cocostuff/                 # COCO-Stuff masks, per scene
@@ -261,13 +260,41 @@ You supply ``fsaverage`` yourself; MNE ships one (:func:`mne.datasets.fetch_fsav
 Stimuli (``stimuli/``)
 ---------------------------
 
-- ``images/`` -- the 4,080 scene JPEGs (see :doc:`../methods/stimuli`).
 - ``annotations/coco_objects/`` and ``annotations/cocostuff/`` -- per-scene segmentation masks
   (RLE-encoded JSON, one file per scene) used to assign a category to each fixation.
   :func:`pyavs.get_fixated_objects` reads these.
-- ``avs_scenes_all_licenses.parquet`` -- one row per image with its licence and attribution.
-  Check this before reproducing any scene in a figure: the images come from MS-COCO via the
-  Natural Scenes Dataset and carry heterogeneous Flickr licences.
+- ``avs_scenes_all_licenses.parquet`` -- one row per image with its licence and attribution,
+  including the ``coco_url`` from which pyAVS retrieves it. Check this before reproducing any
+  scene in a figure: the images come from MS-COCO via the Natural Scenes Dataset and carry
+  heterogeneous Flickr licences.
+
+.. important::
+
+   **The scene images themselves are not released.** The 4,080 presented stimuli are crops of
+   MS-COCO photographs whose upstream Flickr licences do not permit redistribution -- 1,308
+   carry NoDerivs terms and 2,803 carry NonCommercial terms, leaving 1,081 under plain CC BY,
+   CC BY-SA, or "no known copyright restrictions". pyAVS reconstructs them instead, fetching
+   each original from its ``coco_url`` and reapplying the presentation transform. No manual
+   download or MS-COCO setup is needed. The Scene Images section of :doc:`../quickstart` walks
+   through it, including the one prerequisite file.
+
+   .. code-block:: python
+
+      from pyavs import load_scenes
+      from pyavs.layout import Layout
+
+      # all 4,080, downloaded once and cached
+      paths = load_scenes(scene_ids='all', download=True)
+
+      # or a single scene, by COCO image ID
+      path = Layout(root).ensure_scene_image(151, download=True)
+
+   The transform is a centre crop to the 947:710 aspect ratio followed by a Lanczos resize to
+   947 x 710 px, the same operation used to build the presented stimuli (see
+   :doc:`../methods/stimuli`). Each result is cached under your derivatives root, so repeat
+   calls skip the network. The geometry reproduces what participants saw exactly, which is
+   what gaze-to-pixel mapping depends on. The pixel values do not, because the reconstruction
+   re-encodes JPEG.
 
 File Formats
 -----------------

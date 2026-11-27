@@ -19,6 +19,14 @@ Image Cropping
    :undoc-members:
    :show-inheritance:
 
+On-Demand Image Retrieval
+------------------------------------
+
+.. automodule:: pyavs.scenes.fetch
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 COCO-Stuff Category Definitions
 -------------------------------------
 

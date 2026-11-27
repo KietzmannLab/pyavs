@@ -29,6 +29,12 @@ Quirks of the Released Tree
 
 Not data-quality problems, but things that surprise people:
 
+- **The scene images are not shipped**, so ``stimuli/images/`` is absent or empty. Their
+  upstream Flickr licences do not permit redistribution. :func:`pyavs.load_scenes` and
+  ``Layout.ensure_scene_image`` fetch each original from MS-COCO and reapply the presentation
+  crop and resize, caching the result locally. The Scene Images section of
+  :doc:`../quickstart` is the shortest way in; the Stimuli section of :doc:`overview` gives
+  the transform and what it does and does not reproduce.
 - **``_scene_`` in epoch filenames does not mean scene-onset-locked.** It means "recorded
   during the scene-viewing task". ``fixation_scene`` and ``saccade_scene`` epochs are locked
   to eye movements. No stimulus-onset-locked epochs are shipped -- build them from the SSS

@@ -35,6 +35,13 @@ on a 41.6 x 31.2 cm screen (1024 x 768 pixels) at a viewing distance of 70 cm, s
 28.5 x 21.6 degrees of visual angle. Each scene was shown for 4 seconds, followed by a
 1-2 second inter-stimulus interval.
 
+.. note::
+
+   The presented images are not part of the release, because their upstream Flickr licences
+   do not permit redistribution. :func:`pyavs.load_scenes` reconstructs them from MS-COCO by
+   reapplying this crop and resize. See the Scene Images section of :doc:`../quickstart`
+   for how, and the Stimuli section of :doc:`../dataset/overview` for what ships instead.
+
 On 25% of trials (selected pseudorandomly but fixed across participants), a microphone icon
 appeared for 1 second after scene offset, cueing the verbal scene-description task (see
 :doc:`semantic_captioning`), followed by an 8-second response window.

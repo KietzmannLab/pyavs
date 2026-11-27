@@ -126,13 +126,17 @@ What Is Released
 
 In short: raw and Maxwell-filtered MEG, raw and preprocessed eye tracking, fixation- and
 saccade-locked epochs with per-fixation object labels, behavioural and transcribed-caption
-logs, the 4,080 scene images with their COCO/COCO-Stuff annotations and licence table,
-defaced structural MRIs, and a ready-to-use FreeSurfer ``SUBJECTS_DIR`` for source
-reconstruction.
+logs, per-scene COCO/COCO-Stuff annotations with the per-image licence table, defaced
+structural MRIs, and a ready-to-use FreeSurfer ``SUBJECTS_DIR`` for source reconstruction.
 
 :doc:`dataset/overview` documents each of these in detail, including the deliberate
-exclusions (speech audio, scalp/head surfaces, session-level concatenated raws) and why they
-were made.
+exclusions (the scene images, speech audio, scalp/head surfaces, session-level concatenated
+raws) and why they were made.
+
+The scene images are the one exclusion that needs no workaround. Their upstream Flickr
+licences do not permit redistribution, so pyAVS fetches each original from MS-COCO and
+reapplies the presentation crop and resize on first use -- see :func:`pyavs.load_scenes` and
+the Stimuli section of :doc:`dataset/overview`.
 
 Terms of Use
 -----------------

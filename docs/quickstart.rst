@@ -5,6 +5,7 @@ This guide will get you started with pyAVS in just a few minutes. On this page y
 
 - Point pyAVS at a local copy of the dataset, or stream data on demand from AWS
 - Load eye-tracking data, MEG data, or both together
+- Retrieve the scene images, which pyAVS reconstructs on demand rather than shipping
 - Apply source reconstruction to sensor-space epochs
 - Run common tasks -- preprocessing, epoching, source reconstruction, batch jobs -- from the CLI
 - Structure single- and multi-subject analyses
@@ -89,6 +90,52 @@ Start with eye tracking analysis:
    events_with_objects = pyavs.get_fixated_objects(events)
    
    print(f"Processed {len(events_with_objects)} events")
+
+Scene Images
+~~~~~~~~~~~~
+
+The presented stimuli are not part of the release. The 4,080 scenes are crops of MS-COCO
+photographs whose upstream Flickr licences do not permit redistribution, so ``stimuli/images/``
+is empty or absent wherever you got the data. pyAVS retrieves them instead, downloading each
+original from MS-COCO and reapplying the presentation transform, then caching the result under
+your derivatives root so repeat calls skip the network.
+
+One file has to be in place first. Each fetch resolves the image ``coco_url`` from the
+per-image licence table ``stimuli/avs_scenes_all_licenses.parquet``, which ships with the
+release and is roughly 150 KB. Pull that single file before fetching any image if you are
+working from a partial copy of the dataset.
+
+.. code-block:: python
+
+   from pyavs import load_scenes
+   from pyavs.layout import Layout
+
+   # every scene, downloaded once on a cold cache and reused thereafter
+   paths = load_scenes(scene_ids='all', download=True)
+
+   # or one scene, by COCO image ID
+   path = Layout(pyavs.get_data_path()).ensure_scene_image(151, download=True)
+
+For gaze overlays, go through
+:class:`EyeTrackingPlotter <pyavs.visualization.events_on_scene.EyeTrackingPlotter>`,
+which chains the fetch with
+the rescaling from stimulus size to display size and loads the fixations itself:
+
+.. code-block:: python
+
+   from pyavs import EyeTrackingPlotter
+   from pyavs.config.config import PyAVSConfig
+
+   plotter = EyeTrackingPlotter(subjects=1, sessions=1, config=PyAVSConfig())
+   plotter.plot_scene(scene_id=151, show_sequence=True)
+
+The transform is a centre crop to the 947:710 aspect ratio followed by a Lanczos resize to
+947 x 710 px, matching the presented stimuli (see :doc:`methods/stimuli`). The geometry it
+reproduces is exact, which is what gaze-to-pixel mapping depends on. The pixel values are
+not, because the reconstruction re-encodes JPEG. The segmentation masks under
+``stimuli/annotations/`` were transformed with the same crop and resize, so they align with
+the reconstructed images pixel-for-pixel. :doc:`dataset/overview` covers the licence table
+and the annotation masks in more detail.
 
 MEG + Eye Tracking
 ~~~~~~~~~~~~~~~~~~

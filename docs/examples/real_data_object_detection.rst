@@ -7,8 +7,9 @@ scene annotations (via :func:`pyavs.get_fixated_objects`), and overlays fixation
 labels on the scene images -- producing figures like the fixation-object-annotation panels
 in the AVS dataset paper (see :doc:`../methods/object_labeling`).
 
-Requires pre-transformed scene annotations (``transform_scene_annotations.py``) and
-processed scene images to be available locally.
+Requires pre-transformed scene annotations (``transform_scene_annotations.py``). The scene
+images are not shipped with the release; they are fetched from MS-COCO and reconstructed on
+first use (see :doc:`../dataset/known_issues`).
 
 .. literalinclude:: ../../examples/real_data_object_detection_example.py
    :language: python
