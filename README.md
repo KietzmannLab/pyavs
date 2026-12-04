@@ -28,8 +28,9 @@ Full dataset documentation, methods pages, and example analyses live on the comp
 | Object labels | Per-fixation MS-COCO / COCO-Stuff category labels, 171 categories |
 | Anatomy | Defaced individual T1 plus a ready-to-use FreeSurfer `SUBJECTS_DIR` |
 
-AVS is described in a manuscript in preparation (Sulewski, Amme, König, Hebart & Kietzmann) —
-see [Citation](#citation). A growing subset of the dataset (subject 1, sessions 1-4 as of this
+AVS is described in Sulewski, Amme, König, Hebart & Kietzmann (2026), currently available as
+a preprint ([arXiv:2609.01055](https://doi.org/10.48550/arXiv.2609.01055)) — see
+[Citation](#citation). A growing subset of the dataset (subject 1, sessions 1-4 as of this
 writing) is already downloadable on demand via `pyavs.open_remote()`, hosted publicly on AWS
 S3 — no account or credentials needed. The full release is being uploaded incrementally; see
 [Data Access](https://www.kietzmannlab.uni-osnabrueck.de/avs/data_access.html) for current
@@ -209,9 +210,9 @@ pyAVS handles the translation between BIDS terminology and AVS conventions:
 
 If you use the AVS dataset or pyAVS, please cite the dataset paper:
 
-> Sulewski, P., Amme, C., König, P., Hebart, M. N., & Kietzmann, T. C. *Active Visual
+> Sulewski, P., Amme, C., König, P., Hebart, M. N., & Kietzmann, T. C. (2026). *Active Visual
 > Semantics: A large-scale MEG and eye-tracking dataset for understanding visual intelligence
-> in action.* Manuscript in preparation.
+> in action.* arXiv:2609.01055 [q-bio.NC]. https://doi.org/10.48550/arXiv.2609.01055
 
 See the [citation page](https://www.kietzmannlab.uni-osnabrueck.de/avs/reference/citation.html)
 for the full BibTeX entry and how to cite the software itself.

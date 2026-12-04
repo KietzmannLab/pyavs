@@ -23,7 +23,7 @@ the 60 clusters, giving 4,080 scenes with balanced semantic coverage.
    :alt: Balanced semantic scene sampling approach
    :width: 100%
 
-   Balanced semantic scene sampling approach. Adapted from Sulewski et al., 2025.
+   Balanced semantic scene sampling approach. Adapted from Sulewski et al., 2026.
 
 All participants viewed the same stimulus set, each in an individually randomized order.
 
