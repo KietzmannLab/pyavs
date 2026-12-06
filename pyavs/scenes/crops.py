@@ -127,9 +127,14 @@ def create_fixation_crops(eye_events_df: pd.DataFrame,
             raise ValueError(f"Invalid center_on value: {center_on}")
         
         # Convert from screen coordinates to image coordinates
-        # Screen coordinates are centered, image coordinates start from top-left
+        # Screen coordinates are centered, image coordinates start from top-left.
+        # Y is flipped (img_height//2 - ..., not +) to match pyAVS's confirmed-correct
+        # gaze/scene alignment convention (see events_on_scene.py's EyeTrackingPlotter,
+        # and scripts/store_fixation_crops.py's equivalent `top = im_h/2 - y - ...`) --
+        # verified empirically against real as01/as60 data: this function previously had
+        # no flip and produced vertically-mirrored crops.
         fix_x_image = fix_x_screen - config.screen_size_pixels[0] // 2 + img_width // 2
-        fix_y_image = img_height // 2 + (fix_y_screen - config.screen_size_pixels[1] // 2)
+        fix_y_image = img_height // 2 - (fix_y_screen - config.screen_size_pixels[1] // 2)
         
         # Calculate crop boundaries
         left = int(fix_x_image - crop_width // 2)
@@ -368,9 +373,11 @@ def visualize_fixations_on_scene(scene_id: int,
             x_screen = fixation.get('mean_gx', fixation.get('gx', 0))
             y_screen = fixation.get('mean_gy', fixation.get('gy', 0))
             
-            # Convert to image coordinates
+            # Convert to image coordinates (Y flipped -- see create_fixation_crops above
+            # for why: this plots via ax.imshow(scene_image) with NO extent, i.e. directly
+            # in array-index space, so it needs the explicit flip too)
             x_image = x_screen - config.screen_size_pixels[0] // 2 + img_width // 2
-            y_image = img_height // 2 + (y_screen - config.screen_size_pixels[1] // 2)
+            y_image = img_height // 2 - (y_screen - config.screen_size_pixels[1] // 2)
             
             x_coords.append(x_image)
             y_coords.append(y_image)
