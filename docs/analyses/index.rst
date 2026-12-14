@@ -32,7 +32,7 @@ Inter-Subject Reliability
 ------------------------------
 
 The grand-average Spearman correlation between MEG RDMs of held-out subject pairs rises
-rapidly after fixation onset, peaking within approximately 100-150 ms -- benchmarked against
+rapidly after fixation onset, peaking within about 100-150 ms -- benchmarked against
 an inter-subject noise ceiling computed the same way.
 
 Layer-Wise Alignment
@@ -60,7 +60,7 @@ Source-Projected Fixation ERFs
 Fixation-locked responses were also projected into source space (see
 :doc:`../methods/source_reconstruction`). Grand-average (n = 5) cortical source amplitude at
 100 ms post-fixation onset shows bilateral occipital activation dominating this early time
-window; the whole-brain average source amplitude time course peaks shortly after fixation
+window. The whole-brain average source amplitude time course peaks shortly after fixation
 onset before decaying.
 
 Try It Yourself

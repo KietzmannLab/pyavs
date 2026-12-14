@@ -1,8 +1,8 @@
 MEG + Eye Tracking Workflow
 ===========================
 
-This tutorial demonstrates the complete workflow for analyzing MEG and eye tracking data using pyAVS, 
-focusing primarily on the **AVSComposer** - the recommended tool for MEG-ET data fusion.
+This tutorial covers the full workflow for analyzing MEG and eye tracking data with pyAVS.
+It centres on **AVSComposer**, the recommended tool for MEG-ET data fusion.
 
 Overview
 --------
@@ -10,9 +10,8 @@ Overview
 The pyAVS MEG + eye tracking workflow provides two main approaches:
 
 **Recommended: AVSComposer Approach**
-   The AVSComposer class provides a complete, tested pipeline that replicates and improves upon 
-   the original AVS-machine-room composer functionality. This is the **recommended approach** 
-   for most users.
+   The AVSComposer class provides a tested pipeline covering the full MEG-ET fusion sequence.
+   This is the **recommended approach** for most users.
 
 **Alternative: Functional API Approach**
    Individual functions for custom workflows requiring fine-grained control.
@@ -38,7 +37,7 @@ Before starting this workflow, ensure you have:
 Method 1: AVSComposer Approach (Recommended)
 ----------------------------------------------
 
-The AVSComposer provides a streamlined, robust pipeline for MEG-ET data processing:
+The AVSComposer runs the whole MEG-ET processing sequence from one object.
 
 .. code-block:: python
 
@@ -127,8 +126,8 @@ Alternative Method 2: Functional API Approach
 
 For users requiring fine-grained control, pyAVS also provides individual functions. Note
 that ``pyavs.MEGETComposer`` is a backward-compatibility alias for ``AVSComposer`` itself
-(not a separate, simpler class) -- it's shown here only because it appears with this name in
-older code; new code should just use ``pyavs.AVSComposer`` directly, as in Method 1 above.
+(not a separate, simpler class). It is shown here only because it appears with this name in
+older code. New code should use ``pyavs.AVSComposer`` directly, as in Method 1 above.
 
 .. code-block:: python
 
@@ -253,7 +252,7 @@ Extract activity from regions of interest:
 Alternative: Source Reconstruction with Functional API
 -------------------------------------------------------
 
-For comparison, here's the functional API approach:
+For comparison, here is the functional API approach:
 
 .. code-block:: python
 

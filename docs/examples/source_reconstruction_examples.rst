@@ -41,7 +41,7 @@ LCMV filter loading/computation, ROI extraction, and HDF5 storage. It uses the
 analysis parameters rather than hardcoding them.
 
 The source-level reconstruction step loads or computes per-session LCMV filters and applies
-them to the current session's epochs:
+them to the current epochs of the session:
 
 .. literalinclude:: ../../examples/compute_population_codes_example.py
    :language: python

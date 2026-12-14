@@ -1,7 +1,7 @@
 COCO-Stuff Object Detection
 ================================
 
-``examples/cocostuff_object_detection_example.py`` demonstrates mapping fixations onto
+``examples/cocostuff_object_detection_example.py`` maps fixations onto
 MS-COCO / COCO-Stuff object category segmentations (see :doc:`../methods/object_labeling`
 for how this is used in the AVS dataset itself). It compares detection coverage between
 standard MS-COCO (80 "thing" classes) and COCO-Stuff (172 classes: 80 things + 91 "stuff"

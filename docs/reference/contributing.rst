@@ -91,7 +91,7 @@ Feature Requests
 
 Before suggesting new features:
 
-- Check if it's already been requested
+- Check whether it has already been requested
 - Explain the use case clearly
 - Consider if it fits pyAVS's scope
 

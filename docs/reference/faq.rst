@@ -1,7 +1,7 @@
 Frequently Asked Questions
 ================================
 
-**What's the difference between AVSComposer and load_and_preprocess?**
+**What is the difference between AVSComposer and load_and_preprocess?**
 
 :class:`pyavs.AVSComposer` (see :doc:`../package/composer_guide`) is the actively developed,
 recommended high-level interface for MEG + eye-tracking data fusion. The functional API
@@ -30,9 +30,9 @@ filenames and no validator sidecars are shipped. See :doc:`../dataset/overview`.
 **Can I do source reconstruction with the released data?**
 
 Yes -- ``derivatives/freesurfer/`` is a directly usable MNE ``SUBJECTS_DIR`` with each
-participant's source space, single-shell BEM, forward solution, coregistration and
+per-participant source space, single-shell BEM, forward solution, coregistration and
 parcellations. Scalp/head surfaces are withheld for privacy, so you cannot recompute the
-coregistration or a multi-shell BEM from scratch; use the shipped ones. See
+coregistration or a multi-shell BEM from scratch. Use the shipped ones. See
 :doc:`../dataset/known_issues`.
 
 **Are the released epochs locked to scene onset?**
@@ -55,7 +55,7 @@ caveats and the automatic corrections pyAVS applies are documented there.
 
 Yes -- the eye-tracking loading and preprocessing functions
 (:func:`pyavs.load_eye_events`, :func:`pyavs.load_and_enrich_eye_events`,
-:func:`pyavs.preprocess_eye_events`) don't require MEG data. See the "Eye Tracking Only"
+:func:`pyavs.preprocess_eye_events`) do not require MEG data. See the "Eye Tracking Only"
 example in :doc:`../quickstart`.
 
 **Something else?**

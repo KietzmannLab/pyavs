@@ -101,7 +101,7 @@ Browse by Topic
    cli
 
 ``AVSComposer`` (:class:`pyavs.preprocessing.composer.AVSComposer`, documented in full on
-:doc:`preprocessing`) is the recommended high-level entry point for most analyses; see
+:doc:`preprocessing`) is the recommended high-level entry point for most analyses. See
 :doc:`../package/composer_guide` for a guided walkthrough. ``pyavs.MEGETComposer`` is a
 backward-compatibility alias for the same class.
 

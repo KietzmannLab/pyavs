@@ -9,10 +9,10 @@ Head Tracking and Stabilization
 -------------------------------------
 
 Five head-position indicator (HPI) coils tracked head position continuously throughout each
-session. Before each session, the participant's head shape was digitized using a Polhemus
-FASTRAK system. Head stabilization was achieved with individually fitted foam casts milled
-from 3D head scans, filling the space between the participant's head and the MEG helmet
-while still allowing natural viewing behavior. See :doc:`participants` for the resulting
+session. Before each session, the head shape of the participant was digitized using a
+Polhemus FASTRAK system. Head stabilization was achieved with individually fitted foam casts
+milled from 3D head scans, filling the space between the head and the MEG helmet while still
+allowing natural viewing behavior. See :doc:`participants` for the resulting
 head-repositioning precision.
 
 Loading MEG Data

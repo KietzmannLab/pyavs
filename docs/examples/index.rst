@@ -35,7 +35,7 @@ From forward modeling to source localization and population code extraction, see
 Cross-Session Beamformer Filters
 -----------------------------------
 
-Computing a single set of LCMV beamformer filters shared across a subject's sessions, see
+Computing a single set of LCMV beamformer filters shared across a sessions of one subject, see
 :doc:`compute_cross_session_filters`.
 
 Configuration

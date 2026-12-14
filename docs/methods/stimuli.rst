@@ -14,9 +14,9 @@ Semantically Balanced Sampling
 Because internet-sourced image collections such as NSD/MS-COCO over-represent commonly
 photographed scene types, stimuli were sampled to give AVS uniform coverage across semantic
 content. Sentence-BERT embeddings (``paraphrase-multilingual-mpnet-base-v2``) were computed
-for the five MS-COCO captions available per scene and averaged; the resulting embedding
-space was partitioned into 60 clusters via K-means, with the number of clusters selected via
-a cross-validated silhouette criterion. 68 scenes were then sampled uniformly from each of
+for the five MS-COCO captions available per scene and averaged. The resulting embedding
+space was partitioned into 60 clusters via K-means, with the number of clusters selected by a
+cross-validated silhouette criterion. 68 scenes were then sampled uniformly from each of
 the 60 clusters, giving 4,080 scenes with balanced semantic coverage.
 
 .. figure:: ../_static/images/avs-pipeline.png

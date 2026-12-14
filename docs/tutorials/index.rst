@@ -14,8 +14,8 @@ workflows.
 MEG + Eye Tracking Workflow
 ----------------------------
 
-For a comprehensive walkthrough of loading MEG and eye-tracking data, preprocessing,
-and building fixation-locked epochs, see the :doc:`meg_eye_workflow` tutorial.
+For a full walkthrough of loading MEG and eye-tracking data, preprocessing, and building
+fixation-locked epochs, see the :doc:`meg_eye_workflow` tutorial.
 
 Source Reconstruction and Population Codes
 --------------------------------------------

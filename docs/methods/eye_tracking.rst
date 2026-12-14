@@ -3,7 +3,7 @@ Eye Tracking
 
 Eye movements were recorded with an EyeLink 1000 system (SR Research Ltd., Ottawa, Canada)
 at 1000 Hz, calibrated using a 9-point grid at the start of each session and after each
-break. A fixation cross preceding each scene served as a drift-correction target; the next
+break. A fixation cross preceding each scene served as a drift-correction target. The next
 scene appeared only after successful correction. Gaze position data were aligned to the MEG
 recording via triggers sent at trial onset.
 

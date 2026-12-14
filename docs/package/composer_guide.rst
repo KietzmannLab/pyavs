@@ -87,7 +87,7 @@ Data Summary
 ----------------
 
 :meth:`~pyavs.preprocessing.composer.AVSComposer.get_data_summary` returns a dict
-summarizing what's been loaded/processed so far:
+summarizing what has been loaded/processed so far:
 
 .. code-block:: python
 

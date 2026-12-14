@@ -1,7 +1,7 @@
 Configuration System
 ========================
 
-``examples/config_example.py`` demonstrates pyAVS's configuration system
+``examples/config_example.py`` demonstrates the configuration system of pyAVS
 (:class:`~pyavs.config.config.PyAVSConfig`, :class:`~pyavs.config.manager.ConfigManager`):
 getting/modifying/validating an analysis configuration, saving and reloading it from a JSON
 file, deriving function-specific keyword-argument dictionaries (for

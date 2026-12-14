@@ -2,7 +2,7 @@ Cross-Session Beamformer Filters
 ====================================
 
 ``examples/compute_cross_session_filters.py`` computes LCMV beamformer filters that stay
-consistent across a subject's sessions, using the strategy described in
+consistent across a sessions of one subject, using the strategy described in
 :doc:`../tutorials/source_reconstruction_population_codes`: a shared data covariance
 estimated across sessions, combined with per-session noise covariance from empty-room
 recordings.

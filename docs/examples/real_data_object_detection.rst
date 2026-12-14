@@ -8,7 +8,7 @@ labels on the scene images -- producing figures like the fixation-object-annotat
 in the AVS dataset paper (see :doc:`../methods/object_labeling`).
 
 Requires pre-transformed scene annotations (``transform_scene_annotations.py``). The scene
-images are not shipped with the release; they are fetched from MS-COCO and reconstructed on
+images are not shipped with the release. They are fetched from MS-COCO and reconstructed on
 first use (see :doc:`../dataset/known_issues`).
 
 .. literalinclude:: ../../examples/real_data_object_detection_example.py
