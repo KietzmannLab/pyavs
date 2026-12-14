@@ -1,7 +1,5 @@
 # pyAVS
 
-[![PyPI version](https://badge.fury.io/py/pyavs.svg)](https://badge.fury.io/py/pyavs)
-[![Documentation Status](https://readthedocs.org/projects/pyavs/badge/?version=latest)](https://pyavs.readthedocs.io/en/latest/?badge=latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
@@ -11,8 +9,7 @@ scenes — active vision, rather than the passive, fixation-enforced viewing use
 existing neuroimaging datasets.
 
 Full dataset documentation, methods pages, and example analyses live on the companion website:
-**https://www.kietzmannlab.uni-osnabrueck.de/avs/** (also mirrored on
-[ReadTheDocs](https://pyavs.readthedocs.io/)).
+**https://www.kietzmannlab.uni-osnabrueck.de/avs/**
 
 ## Dataset at a Glance
 
@@ -43,9 +40,12 @@ scope and details.
 - MNE-Python >= 1.0.0
 - FreeSurfer (optional, only needed for source reconstruction)
 
-### From PyPI
+### From GitHub
+
+pyAVS is not yet published on PyPI — `pip install pyavs` will not work.
+
 ```bash
-pip install pyavs
+pip install git+https://github.com/KietzmannLab/pyavs.git
 ```
 
 ### From source
@@ -204,7 +204,6 @@ pyAVS handles the translation between BIDS terminology and AVS conventions:
 
 - **Companion website**: https://www.kietzmannlab.uni-osnabrueck.de/avs/ — dataset structure,
   known issues, methods pages, example analyses, tutorials, and the full API reference.
-- **ReadTheDocs mirror**: https://pyavs.readthedocs.io/
 
 ## Citation
 

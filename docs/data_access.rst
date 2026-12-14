@@ -22,7 +22,7 @@ fixation- and saccade-locked epochs, and the experiment/behavioural logs, plus t
 licence table and the full epoch catalog.
 
 pyAVS's built-in remote client, :func:`pyavs.open_remote` (:class:`pyavs.remote.AVSRemote`),
-fetches each file a call needs directly from the bucket the first time it's needed, caching it
+fetches each file a call needs directly from the bucket the first time it is needed, caching it
 locally (default ``~/.cache/pyavs/kietzmannlab-avs``) so repeat calls and reruns skip the
 network entirely:
 
@@ -50,7 +50,7 @@ downloading whole session files:
    dogs = avs.epochs(event_type='fixation_scene', subject_id=1).where("object_label == 'dog'")
    dog_epochs = dogs.load()  # range-reads only the matching epochs
 
-A query for a subject/session/object combination that doesn't exist in the released data raises
+A query for a subject/session/object combination that does not exist in the released data raises
 :class:`~pyavs.remote.RemoteFileNotFoundError` on ``.load()``. See :doc:`quickstart` for a
 fuller walkthrough, the `Colab quickstart notebook
 <https://colab.research.google.com/github/KietzmannLab/pyavs/blob/main/examples/pyavs_colab_quickstart.ipynb>`__
@@ -69,16 +69,17 @@ The dataset is part of the `AWS Open Data Sponsorship Program
 <https://registry.opendata.aws/avs/>`_ -- the citable reference point for the dataset going
 forward, alongside the dataset paper itself (see :doc:`reference/citation`).
 
-The shipped ``manifest.tsv`` (see :doc:`dataset/overview`) maps 1:1 onto the S3 object keys,
-which makes it a convenient driver for a scripted, resumable ``aws s3 cp``/``sync`` download of
-the parts you need, in addition to the on-demand :func:`pyavs.open_remote` route.
+The ``dst`` column of ``catalog/files.parquet`` (see :doc:`dataset/overview`) holds the S3
+object key of every released file, which makes the catalog a convenient driver for a scripted,
+resumable ``aws s3 cp``/``sync`` download of the parts you need, in addition to the on-demand
+:func:`pyavs.open_remote` route.
 
 Planning Your Download
 ---------------------------
 
-The full release is **663.1 GiB** across all 5 subjects. Most users will not want all of it,
-and the layout (see :ref:`data-access-available-now`) is designed so you do not have to take
-it:
+The full release is **663.1 GiB** across all 5 subjects. Most users will not want all of it.
+The layout (see :ref:`data-access-available-now`) is designed so that you do not have to take
+it.
 
 .. list-table::
    :header-rows: 1
@@ -86,7 +87,7 @@ it:
    * - If you want to...
      - Download
    * - Work with fixation/saccade-locked MEG epochs
-     - ``derivatives/pyavs/sub-0X/ses-0Y/epochs/`` (270.9 GiB total; per-session files)
+     - ``derivatives/pyavs/sub-0X/ses-0Y/epochs/`` (270.9 GiB total, in per-session files)
    * - Filter epochs *before* downloading any MEG
      - The ``*_metadata.parquet`` files only -- a few hundred KB each, and they carry ``sceneID``,
        ``object_label`` and all event kinematics
@@ -101,24 +102,19 @@ it:
    * - Work on stimuli/annotations alone
      - ``stimuli/`` (a few hundred MB)
 
-Because the epoch metadata tables are tiny and separate from the epoch data itself, the
-practical workflow is: download metadata, work out which sessions and epochs you need, then
-fetch only those files.
+The epoch metadata tables are small and separate from the epoch data itself. Download the
+metadata first, work out which sessions and epochs you need, then fetch only those files.
 
-.. note::
-
-   Small files may be published grouped into ZIP archives (per subject/session) to keep the
-   file count manageable for the repository, while large files stay individually addressable.
-   This affects how you fetch things, not what you get. See :doc:`dataset/overview` for the
-   current state of that decision.
 
 Verifying a Download
 -------------------------
 
-``manifest.tsv`` at the root of the release lists every file with its path and size in bytes,
-which is enough to confirm a download is complete and untruncated. Per-file checksums are
-planned for the published version; the hosting repository additionally records a checksum per
-file and exposes it through its API.
+``catalog/files.parquet`` lists every released file with its category, path within the release
+and size in bytes. The byte count is enough to confirm that a download is complete and
+untruncated. The catalog carries no checksum column, so for byte-level verification use the
+``ETag`` that S3 returns in the headers of a ``HEAD`` request on the object. For a file
+uploaded in a single part the ``ETag`` is its MD5. For a multipart upload it is a composite
+value ending in ``-<n>`` and does not equal the MD5 of the whole file.
 
 What Is Released
 ---------------------
@@ -141,7 +137,7 @@ Terms of Use
 -----------------
 
 See :doc:`reference/terms_of_use` for the license (CC BY 4.0), attribution requirements, and
-ethical-use terms. Note separately that the scene images carry their own upstream licences; see
+ethical-use terms. The scene images carry their own upstream licences separately. See
 ``stimuli/avs_scenes_all_licenses.parquet`` before reproducing any of them.
 
 Code

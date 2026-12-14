@@ -1,7 +1,7 @@
 Quick Start Guide
 =================
 
-This guide will get you started with pyAVS in just a few minutes. On this page you'll see how to:
+This guide covers the core pyAVS workflows. It shows how to:
 
 - Point pyAVS at a local copy of the dataset, or stream data on demand from AWS
 - Load eye-tracking data, MEG data, or both together
@@ -13,7 +13,7 @@ This guide will get you started with pyAVS in just a few minutes. On this page y
 
 .. tip::
 
-   Prefer to run code rather than read it? `Open the interactive Colab quickstart
+   To run the code instead of reading it, `open the interactive Colab quickstart
    <https://colab.research.google.com/github/KietzmannLab/pyavs/blob/main/examples/pyavs_colab_quickstart.ipynb>`__
    -- a ~15 minute, no-install walkthrough of raw MEG + eye tracking + a
    fixation-locked MEG comparison on one subject/session. The static source is at
@@ -38,9 +38,8 @@ If you already have a local copy of the AVS dataset, install pyAVS and point it 
 No Local Data Yet? Load On Demand from AWS
 --------------------------------------------------
 
-Don't have the dataset downloaded (or don't want to download all of it)? The full AVS dataset
-is hosted publicly on AWS S3 and loadable on demand, with no manual staging, AWS account, or
-credentials required:
+The full AVS dataset is hosted publicly on AWS S3 and loadable on demand, so a local copy is
+optional. No manual staging, AWS account, or credentials are required:
 
 .. code-block:: python
 
@@ -172,7 +171,7 @@ Source Reconstruction
 
 Perform source-level analysis. Forward models ship precomputed with the released dataset --
 one per subject, under ``derivatives/freesurfer/`` -- so :func:`pyavs.load_forward_model`
-finds them automatically; see :doc:`methods/source_reconstruction` for how they were built.
+finds them automatically. See :doc:`methods/source_reconstruction` for how they were built.
 
 .. code-block:: python
 
@@ -207,7 +206,7 @@ finds them automatically; see :doc:`methods/source_reconstruction` for how they 
 Command Line Interface
 ----------------------
 
-pyAVS provides a powerful CLI for common tasks:
+pyAVS provides a CLI for common tasks:
 
 Data Availability
 ~~~~~~~~~~~~~~~~~
@@ -380,6 +379,6 @@ Next Steps
 Getting Help
 ------------
 
-- **Documentation**: https://pyavs.readthedocs.io/
+- **Documentation**: https://www.kietzmannlab.uni-osnabrueck.de/avs/
 - **GitHub Issues**: https://github.com/KietzmannLab/pyavs/issues
 - **Email Support**: phsulewski@gmail.com

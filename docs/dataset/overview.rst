@@ -2,15 +2,8 @@ Dataset Structure
 ======================
 
 This page describes the layout of the public AVS release -- what each directory holds, how
-files are named, and what is deliberately not included. For how to obtain the data, see
+files are named, and what is deliberately not included. For how to get the data, see
 :doc:`../data_access`; for data-quality caveats, see :doc:`known_issues`.
-
-.. note::
-
-   **The public release is being prepared.** The layout, file names and file formats below
-   are those of the release tree as built and verified internally. One packaging detail is
-   still open -- whether small files are grouped into archives for the hosting repository --
-   and is marked as such below.
 
 Top-Level Layout
 ---------------------
@@ -67,9 +60,10 @@ usable working subset is small.
 The two eye-tracking categories are small because the gaze tables ship as Parquet rather than
 CSV (see below); as CSV they were 62.4 GiB and 23.6 GiB respectively.
 
-``manifest.tsv`` at the tree root lists every released file with its category, path within the
-release, and size in bytes; use it to check a download is complete. Per-file checksums are
-planned for the published version.
+``catalog/files.parquet`` lists every released file with its category, path within the release
+and size in bytes. Use it to check that a download is complete. It carries no checksum column.
+For byte-level verification use the ``ETag`` returned by a ``HEAD`` request on the S3 object,
+noting that a multipart ``ETag`` is a composite value rather than the MD5 of the whole file.
 
 Subject, Session and Run Naming
 ------------------------------------
@@ -102,13 +96,13 @@ visible in raw filenames), and the BIDS-style one used for directories and deriv
 So ``as03b07.fif`` is sub-03, ses-02, run-07, and its Maxwell-filtered counterpart is
 ``sub-03_ses-02_task-avs_run-07_raw-sss.fif``.
 
-pyAVS's :mod:`pyavs.utils.derivatives` module encodes the derivative naming conventions; see
+The :mod:`pyavs.utils.derivatives` module encodes the derivative naming conventions. See
 :doc:`../api/utils`.
 
 BIDS-Inspired, Not BIDS-Valid
 ----------------------------------
 
-The release borrows BIDS's directory grammar -- ``sub-<label>/ses-<label>/<datatype>/`` with a
+The release borrows the directory grammar of BIDS -- ``sub-<label>/ses-<label>/<datatype>/`` with a
 ``derivatives/`` tree -- but it is **not a BIDS-validated dataset** and does not ship the
 sidecar JSON/TSV files a validator would require. Do not point a BIDS tool at it and expect it
 to parse.
@@ -116,7 +110,7 @@ to parse.
 The main consequence for users is in the file names: **raw files keep the names they were
 written with by the acquisition systems** (``as01b03.fif``, ``as1_1_0.EDF``), while everything
 pyAVS produced uses BIDS-style entity names (``sub-01_ses-02_task-avs_run-03_raw-sss.fif``).
-Directories are reorganized; filenames were deliberately left alone so that released files stay
+Directories are reorganized. Filenames were deliberately left alone so that released files stay
 byte-identical to -- and traceable to -- the originals. BIDS-conformant renaming was considered
 and deferred.
 
@@ -128,7 +122,7 @@ Runs per session are **not constant**:
 - **ses-01: 10 task runs.** ses-02 -- ses-10: **14 task runs** each.
 - Each run is a block of **30 trials** (one scene per trial), so a participant completes
   ``30 x (10 + 9 x 14) = 4,080`` trials -- one per scene in the stimulus set.
-- Every session additionally has **2 empty-room recordings**, one before and one after the
+- Every session also has **2 empty-room recordings**, one before and one after the
   task (``...b.fif`` / ``...d.fif``). One is missing -- see :doc:`known_issues`.
 
 Raw Data (``sub-0X/``)
@@ -147,8 +141,8 @@ Raw Data (``sub-0X/``)
    (fixations/saccades/blinks), ``*_messages.parquet`` (experiment messages and triggers) and
    ``*_samples.parquet`` (the 1000 Hz gaze/pupil sample stream). Named
    ``as{subject}_{session}_{index}``, where the trailing index identifies the recording
-   segment within the session: it is ``0`` when eye tracking ran from the session's first
-   block. A session where the tracker was restarted mid-session carries more than one segment
+   segment within the session. It is ``0`` when eye tracking ran from the first block of the
+   session. A session where the tracker was restarted mid-session carries more than one segment
    (sub-04, ses-04), and one where early blocks were lost starts at a non-zero index
    (sub-03, ses-02) -- both are documented in :doc:`known_issues`.
 
@@ -191,7 +185,7 @@ Produced by pyAVS; regenerable from the raw data with the package.
 
    ``_scene_`` means "recorded during the scene-viewing task" -- **not** scene-onset-locked.
    These epochs are locked to eye movements, not to stimulus onset. No scene-onset-locked
-   epochs are shipped; you can build them from the SSS runs and the scene annotations with
+   epochs are shipped. You can build them from the SSS runs and the scene annotations with
    :class:`pyavs.AVSComposer`.
 
    Inside each HDF5 file, one group per channel type (``grad``, ``mag``), each holding an
@@ -254,7 +248,7 @@ You supply ``fsaverage`` yourself; MNE ships one (:func:`mne.datasets.fetch_fsav
 .. note::
 
    Only cortex is released. **Scalp and head surfaces are withheld** -- they reconstruct facial
-   geometry and are therefore identifying. This is a privacy decision, not an oversight; see
+   geometry and are therefore identifying. This is a privacy decision, not an oversight. See
    :doc:`known_issues` for what it means in practice.
 
 Stimuli (``stimuli/``)
@@ -341,14 +335,6 @@ Two consequences worth stating plainly:
   bit-identical to its original on-disk format. The ``.EDF`` files themselves ship untouched,
   so the native eye-tracking format is preserved.
 
-.. note::
-
-   **Still open:** the release may be published with small files grouped into per-subject or
-   per-session ZIP archives, to keep the file count manageable for the hosting repository.
-   Large files (MEG, epochs, gaze samples) would stay individually addressable so that
-   selective download remains possible. This affects packaging, not content. See
-   :doc:`../data_access`.
-
 What Is Not Included
 -------------------------
 
@@ -361,13 +347,13 @@ Deliberate exclusions, with the reasoning:
 - **Microphone-locked (``mic_on``) epochs.** Only ``fixation_scene`` and ``saccade_scene``
   epochs ship. Other event-locked epochs can be computed from the released SSS runs and
   annotations.
-- **Speech audio (``.wav``).** Voice is identifying; the transcriptions ship instead.
+- **Speech audio (``.wav``).** Voice is identifying, so the transcriptions ship instead.
 - **Scalp/head surfaces** (``*-head*.fif``, ``*.seghead``) and non-defaced or additional MRI
   volumes -- facial geometry.
 - **Volumetric source spaces and forward solutions**, FreeSurfer ``stats/``/``scripts/``, and
   intermediate reconstruction artifacts not used by any pyAVS pipeline.
 - **Higher-tier derivatives** -- pupil dynamics, UMAP embeddings, ANN embeddings, fixation
-  crops. These are analysis products, reproducible from what ships; several are demonstrated
+  crops. These are analysis products, reproducible from what ships. Several are demonstrated
   in :doc:`../analyses/index`.
 - **Non-release participants** -- pilot and test recordings.
 

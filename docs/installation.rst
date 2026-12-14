@@ -13,19 +13,20 @@ Before installing pyAVS, ensure you have:
 Basic Installation
 ------------------
 
-Install from PyPI
-~~~~~~~~~~~~~~~~~
+Install from GitHub
+~~~~~~~~~~~~~~~~~~~
 
-The easiest way to install pyAVS is via pip:
+pyAVS is **not yet published on PyPI** -- ``pip install pyavs`` will not work. Install
+directly from the repository:
 
 .. code-block:: bash
 
-   pip install pyavs
+   pip install git+https://github.com/KietzmannLab/pyavs.git
 
 Install from Source
 ~~~~~~~~~~~~~~~~~~~
 
-For the latest development version:
+To work against a local checkout:
 
 .. code-block:: bash
 
@@ -73,7 +74,7 @@ Optional Dependencies
 
 For full functionality:
 
-- **jupyter >= 1.0.0**: Interactive notebooks (``pip install pyavs[full]``)
+- **jupyter >= 1.0.0**: Interactive notebooks (install the ``[full]`` extra)
 
 Development Dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -141,7 +142,7 @@ Set up your data path:
    # Method 3: Auto-detection
    pyavs.setup_data_directory()
 
-Persist the data path so you don't have to call ``set_data_path()`` every session:
+Persist the data path so you do not have to call ``set_data_path()`` every session:
 
 .. code-block:: bash
 
@@ -191,7 +192,7 @@ Use virtual environment:
    source pyavs_env/bin/activate  # Linux/Mac
    # or
    pyavs_env\Scripts\activate  # Windows
-   pip install pyavs
+   pip install git+https://github.com/KietzmannLab/pyavs.git
 
 Platform-Specific Notes
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -206,14 +207,14 @@ If you encounter issues with matplotlib backends:
 
 **Windows**
 
-pyAVS is not yet published on conda-forge; use Anaconda/Miniconda to create an isolated
+pyAVS is not yet published on conda-forge. Use Anaconda/Miniconda to create an isolated
 environment, then install with pip as above:
 
 .. code-block:: bash
 
    conda create -n pyavs python=3.11
    conda activate pyavs
-   pip install pyavs
+   pip install git+https://github.com/KietzmannLab/pyavs.git
 
 **Linux**
 

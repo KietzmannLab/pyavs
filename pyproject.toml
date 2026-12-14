@@ -74,7 +74,7 @@ full = [
 
 [project.urls]
 Homepage = "https://github.com/KietzmannLab/pyavs"
-Documentation = "https://pyavs.readthedocs.io/"
+Documentation = "https://kietzmannlab.uni-osnabrueck.de/avs/"
 Repository = "https://github.com/KietzmannLab/pyavs.git"
 "Bug Reports" = "https://github.com/KietzmannLab/pyavs/issues"
 
