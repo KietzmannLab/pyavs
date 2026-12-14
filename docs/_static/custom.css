@@ -55,3 +55,38 @@ h6 {
 .sidebar-search {
   border-radius: 999px;
 }
+
+/* Landing-page title / subtitle pair: the h1 carries the dataset name, this
+ * paragraph the full descriptive title, set smaller and in the heading face so the
+ * two read as one typographic unit. */
+h1 + p.page-subtitle,
+p.page-subtitle {
+  font-family: var(--font-stack--headings);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--color-foreground-secondary);
+  margin-top: -0.55rem;
+  margin-bottom: 1.6rem;
+}
+
+/* Gaze-contingent retinal-sampling demo video (landing-page primer) */
+.pyavs-video {
+  margin: 1.25rem 0 0.6rem;
+}
+.pyavs-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  background: #000;
+  box-shadow: 0 20px 60px rgba(26, 31, 44, 0.06);
+}
+p.pyavs-video-note {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-foreground-secondary);
+}

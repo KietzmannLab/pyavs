@@ -1,15 +1,37 @@
+Active Visual Semantics
+=======================
+
+.. rst-class:: page-subtitle
+
+A large-scale MEG and eye-tracking dataset for understanding visual intelligence in action
+
+AVS records 306-channel MEG and 1000 Hz eye tracking while five participants freely explore
+4,080 natural scenes over ten sessions each. Fixations carry object category labels, and the
+release adds pupil dynamics, caption-relevance annotations, and structural MRI for source
+reconstruction.
+
+.. raw:: html
+
+   <div class="pyavs-video">
+     <video controls loop muted playsinline preload="metadata"
+            src="_static/videos/retinal_sampling_000000078762_warped_scene.mp4"
+            title="Gaze-contingent retinal sampling of an AVS scene-viewing trial"></video>
+   </div>
+
+.. rst-class:: pyavs-video-note
+
+Gaze-contingent retinal sampling during one AVS trial: the scene foveated at the current
+gaze point (left), resampled onto the retina (right). [#retina]_
+
 pyAVS
-=========
+---------
 
 .. image:: https://img.shields.io/badge/License-MIT-yellow.svg
    :target: https://opensource.org/licenses/MIT
    :alt: License: MIT
 
-**pyAVS** is the companion Python package for the **Active Visual Semantics (AVS) dataset**.
-This dataset combines MEG and eye-tracking data recorded while participants visually explored
-natural scenes, along with structural MRI scans acquired before the first MEG session. By
-focusing on active vision, it moves beyond the passive, fixation-enforced viewing paradigms
-used in most existing neuroimaging datasets.
+**pyAVS** is the companion Python package for the AVS dataset. It covers data loading, MEG
+and eye-tracking preprocessing, scene and caption handling, and source reconstruction.
 
 :bdg-primary:`5 participants` :bdg-primary:`10 sessions each` :bdg-primary:`4,080 scenes`
 :bdg-primary:`200,000+ fixation epochs` :bdg-primary:`306-channel MEG`
@@ -22,12 +44,12 @@ What Is AVS?
 
    AVS is described in Sulewski, Amme, König, Hebart & Kietzmann (2026), currently available
    as a preprint (arXiv:2609.01055) -- see :doc:`reference/citation`. The summary below is
-   drawn from that paper's abstract.
+   drawn from the abstract of that paper.
 
-Unlike existing neuroimaging datasets that rely on passive viewing with enforced central
-fixation, AVS captures brain activity during active scene exploration, including
-self-generated saccades and fixations, across five participants who freely explored 4,080
-natural scenes over 10 sessions each. A semantic captioning task on 25% of trials links gaze
+Existing neuroimaging datasets of this scale rely on passive viewing with enforced central
+fixation. AVS instead records brain activity during active scene exploration, including
+self-generated saccades and fixations. Five participants freely explored 4,080 natural scenes
+over 10 sessions each. A semantic captioning task on 25% of trials links gaze
 to scene understanding and memory. Alongside neural and behavioural data, AVS includes
 per-fixation object category labels, human-rated caption-relevance annotations, pupil
 dynamics, and individual head-stabilization casts paired with structural MRI scans for
@@ -147,3 +169,14 @@ Indices and Tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
+
+.. rubric:: Footnotes
+
+.. [#retina] Scene: MS-COCO image ``000000078762``, shown at the size used in the MEG
+   experiment (947 × 710 px, 30.6° of visual angle wide); `source photo
+   <http://farm4.staticflickr.com/3468/3908457423_968f115f80_z.jpg>`_ licensed `CC BY 2.0
+   <http://creativecommons.org/licenses/by/2.0/>`_ via Flickr. Gaze: EyeLink samples
+   recorded at 1000 Hz during one scene-viewing trial of a pilot recording using the AVS
+   protocol, resampled to 30 fps. Retinal panel: ganglion-cell density warp, rendered with
+   `RetinalSampling <https://github.com/dannydacosta/RetinalSampling>`_ (GPL-3.0). Scene panel:
+   eccentricity-dependent blur, tuned for visibility rather than as a literal acuity model.
