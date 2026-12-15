@@ -3,8 +3,8 @@ Data Access
 
 .. note::
 
-   **The full AVS dataset -- all 5 subjects, all 10 sessions each -- is publicly available
-   today**, on demand, via :func:`pyavs.open_remote` -- no manual staging, no AWS account or
+   **The full AVS dataset (all 5 subjects, all 10 sessions each) is publicly available
+   today**, on demand, via :func:`pyavs.open_remote`. No manual staging, no AWS account or
    credentials required, and no request or registration needed. See
    :ref:`data-access-available-now` below for a working example.
 
@@ -16,10 +16,10 @@ Public Access via AWS
 The release bucket ``kietzmannlab-avs`` (region ``us-west-2``) is public-read on Amazon S3, as
 part of the `AWS Open Data Sponsorship Program <https://aws.amazon.com/opendata/>`_ and listed
 on the `Registry of Open Data on AWS <https://registry.opendata.aws/avs/>`_. It holds the
-complete released dataset -- all 5 subjects,
-all 10 sessions each -- raw MEG, Maxwell-filtered MEG, raw and preprocessed eye tracking,
-fixation- and saccade-locked epochs, and the experiment/behavioural logs, plus the scene-image
-licence table and the full epoch catalog.
+complete released dataset for all 5 subjects and all 10 sessions each: raw MEG,
+Maxwell-filtered MEG, raw and preprocessed eye tracking, fixation- and saccade-locked epochs,
+and the experiment/behavioural logs, plus the scene-image licence table and the full epoch
+catalog.
 
 pyAVS's built-in remote client, :func:`pyavs.open_remote` (:class:`pyavs.remote.AVSRemote`),
 fetches each file a call needs directly from the bucket the first time it is needed, caching it
@@ -32,7 +32,7 @@ network entirely:
 
    avs = pyavs.open_remote()
 
-   # Same call signatures as the local loaders -- just no set_data_path() needed first.
+   # Same call signatures as the local loaders, just no set_data_path() needed first.
    raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)
    explog = avs.load_experiment_log(subject_id=1, session=1)
    epochs = avs.load_epochs(subject_id=1, session=1, event_type='fixation_scene')
@@ -41,7 +41,7 @@ network entirely:
    pyavs.set_data_path(avs.data_path)
 
 For fixation/saccade-locked epochs specifically, :meth:`~pyavs.remote.AVSRemote.epochs` opens a
-content-indexed query over the small pre-built catalog -- filtering by fixated object, scene,
+content-indexed query over the small pre-built catalog. Filtering by fixated object, scene,
 or kinematics happens locally, and only the *matching* epochs are range-read from S3, without
 downloading whole session files:
 
@@ -60,13 +60,13 @@ Where the Dataset Is Hosted
 -------------------------------------------
 
 **AWS Open Data is the sole hosting track for the AVS release.** The complete dataset lives on
-the public ``kietzmannlab-avs`` S3 bucket described above -- no separate repository, no
-registration, and no full-tree download required, since :func:`pyavs.open_remote` already
+the public ``kietzmannlab-avs`` S3 bucket described above. No separate repository, no
+registration, and no full-tree download is required, since :func:`pyavs.open_remote` already
 supports fetching exactly the subjects/sessions/files you need.
 
 The dataset is part of the `AWS Open Data Sponsorship Program
 <https://aws.amazon.com/opendata/>`_, listed on the `Registry of Open Data on AWS
-<https://registry.opendata.aws/avs/>`_ -- the citable reference point for the dataset going
+<https://registry.opendata.aws/avs/>`_, the citable reference point for the dataset going
 forward, alongside the dataset paper itself (see :doc:`reference/citation`).
 
 The ``dst`` column of ``catalog/files.parquet`` (see :doc:`dataset/overview`) holds the S3
@@ -89,7 +89,7 @@ it.
    * - Work with fixation/saccade-locked MEG epochs
      - ``derivatives/pyavs/sub-0X/ses-0Y/epochs/`` (270.9 GiB total, in per-session files)
    * - Filter epochs *before* downloading any MEG
-     - The ``*_metadata.parquet`` files only -- a few hundred KB each, and they carry ``sceneID``,
+     - The ``*_metadata.parquet`` files only, a few hundred KB each, carrying ``sceneID``,
        ``object_label`` and all event kinematics
    * - Do your own MEG preprocessing from a clean starting point
      - ``derivatives/pyavs/.../meg/`` (SSS + annotations + ICA, 129.1 GiB)
@@ -130,8 +130,8 @@ raws) and why they were made.
 
 The scene images are the one exclusion that needs no workaround. Their upstream Flickr
 licences do not permit redistribution, so pyAVS fetches each original from MS-COCO and
-reapplies the presentation crop and resize on first use -- see :func:`pyavs.load_scenes` and
-the Stimuli section of :doc:`dataset/overview`.
+reapplies the presentation crop and resize on first use (see :func:`pyavs.load_scenes` and
+the Stimuli section of :doc:`dataset/overview`).
 
 Terms of Use
 -----------------

@@ -147,7 +147,7 @@ older code. New code should use ``pyavs.AVSComposer`` directly, as in Method 1 a
        l_freq=0.2, h_freq=200.0,
    )
 
-   # Create epochs from eye tracking events -- returns (epochs, epochs_dataframe)
+   # Create epochs from eye tracking events, returns (epochs, epochs_dataframe)
    epochs, epochs_df = pyavs.create_et_event_epochs(
        meg_clean, eye_events,
        event_type='fixation',
@@ -182,7 +182,7 @@ Transform sensor data to source space using the composer epochs:
        forward_model = create_demo_forward_model(fixation_epochs.info)
    
    # Apply source reconstruction. method_kwargs (reg, weight_norm, pick_ori, ...)
-   # are forwarded to compute_beamformer_filters internally -- do not pass a
+   # are forwarded to compute_beamformer_filters internally. Do not pass a
    # pre-computed `filters` object here, apply_source_reconstruction builds its
    # own.
    print("Computing beamformer filters and reconstructing source activity...")
@@ -267,7 +267,7 @@ For comparison, here is the functional API approach:
        l_freq=0.2, h_freq=200.0,
    )
 
-   # Create epochs from eye tracking events -- returns (epochs, epochs_dataframe)
+   # Create epochs from eye tracking events, returns (epochs, epochs_dataframe)
    epochs, epochs_df = pyavs.create_et_event_epochs(
        meg_clean, eye_events,
        event_type='fixation',

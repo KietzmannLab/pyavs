@@ -107,4 +107,4 @@ backward-compatibility alias for the same class.
 
 ``AVSRemote`` (:class:`pyavs.remote.client.AVSRemote`, opened via :func:`pyavs.open_remote`,
 documented in full on :doc:`remote`) loads data on demand from the public AWS release bucket
-instead of a local ``data_path`` -- see :doc:`../data_access` for details.
+instead of a local ``data_path``. See :doc:`../data_access` for details.

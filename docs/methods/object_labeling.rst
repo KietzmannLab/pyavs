@@ -21,6 +21,6 @@ Using This With pyAVS
 
 :func:`pyavs.get_fixated_objects` performs this mapping for a set of eye-tracking events.
 The underlying category-management utilities (COCO-Stuff class definitions, thing/stuff
-distinctions, license-filtered image subsets for reuse) live in :mod:`pyavs.scenes` -- see
+distinctions, license-filtered image subsets for reuse) live in :mod:`pyavs.scenes`. See
 :doc:`../api/scenes` and :doc:`../examples/cocostuff_object_detection` /
 :doc:`../examples/real_data_object_detection` for runnable examples.

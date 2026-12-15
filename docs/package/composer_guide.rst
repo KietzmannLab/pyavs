@@ -10,7 +10,7 @@ MEG data with rich per-epoch metadata.
 Full Worked Example
 -----------------------
 
-``examples/avs_composer_example.py`` runs the complete pipeline end to end -- MEG loading,
+``examples/avs_composer_example.py`` runs the complete pipeline end to end: MEG loading,
 filtering, ICA, event finding, eye-tracking annotation and epoching for every event type,
 and a simple median-ERF visualization:
 
@@ -20,7 +20,7 @@ and a simple median-ERF visualization:
 Advanced Initialization
 ----------------------------
 
-The composer accepts many optional parameters beyond the basics shown above -- data paths,
+The composer accepts many optional parameters beyond the basics shown above: data paths,
 block range, ICA source (precomputed vs. computed on the fly), and filter/resample settings:
 
 .. code-block:: python
@@ -133,6 +133,6 @@ population code computation and storage.
 See Also
 --------
 
-- :doc:`../tutorials/meg_eye_workflow` -- narrative tutorial covering this same pipeline
-- :doc:`../api/preprocessing` -- full :class:`~pyavs.preprocessing.composer.AVSComposer` API
+- :doc:`../tutorials/meg_eye_workflow`: narrative tutorial covering this same pipeline
+- :doc:`../api/preprocessing`: full :class:`~pyavs.preprocessing.composer.AVSComposer` API
   reference

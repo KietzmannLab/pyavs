@@ -8,7 +8,7 @@ AVSComposer
 ---------------
 
 :class:`~pyavs.preprocessing.composer.AVSComposer` is the recommended high-level entry point
-for MEG + eye-tracking data fusion -- see :doc:`../package/composer_guide` for a guided
+for MEG + eye-tracking data fusion. See :doc:`../package/composer_guide` for a guided
 walkthrough with a full worked example.
 
 .. autoclass:: pyavs.preprocessing.composer.AVSComposer
@@ -69,9 +69,9 @@ Ported from the original AVS-machine-room trigger repair/analysis code.
 Maxwell-Filter Calibration Data
 -------------------------------------
 
-``pyavs.preprocessing.calibration`` is not a code module -- it bundles the MNE Maxwell-filter
+``pyavs.preprocessing.calibration`` is not a code module. It bundles the MNE Maxwell-filter
 calibration data files (``sss_cal*.dat``, ``ct_sparse*.fif``, ``bad_channels.csv``) that
 :func:`pyavs.apply_maxwell_filter` reads by default. These files are **not currently
 included in the built package distribution** (only ``pyavs/*.py`` and select data files are
-packaged) -- if ``apply_maxwell_filter()`` fails to find calibration files after a ``pip
+packaged). If ``apply_maxwell_filter()`` fails to find calibration files after a ``pip
 install``, pass explicit calibration file paths, or install from source.

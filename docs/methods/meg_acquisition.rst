@@ -19,5 +19,5 @@ Loading MEG Data
 ---------------------
 
 pyAVS loads raw MEG data via :func:`pyavs.load_meg_raw` (or, more commonly, through
-:class:`pyavs.AVSComposer` -- see :doc:`../package/composer_guide`), which expects data in
+:class:`pyavs.AVSComposer`, see :doc:`../package/composer_guide`), which expects data in
 the naming/session conventions described in :doc:`../dataset/overview`.

@@ -33,9 +33,9 @@ fixation-enforced viewing paradigms used in most existing neuroimaging datasets.
        (see :doc:`methods/object_labeling`)
    * - Anatomy
      - Defaced individual T1 plus a ready-to-use FreeSurfer ``SUBJECTS_DIR``
-       (cortex only -- source space, BEM, forward solution, coregistration, parcellations)
+       (cortex only: source space, BEM, forward solution, coregistration, parcellations)
    * - Release size
-     - 22,488 files, 663.1 GiB in total -- but the tree is designed for selective download
+     - 22,488 files, 663.1 GiB in total, but the tree is designed for selective download
        (see :doc:`data_access`)
 
 For the release layout and file formats, see :doc:`dataset/overview`; for known data-quality

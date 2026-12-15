@@ -12,7 +12,7 @@ template (ico5 spacing, smoothing = 5).
 
 Category-averaged event-related fields (ERFs) were averaged over a +/-10 ms window centered
 on the group-level sensor-space representational-similarity peak latency (114 ms
-post-fixation onset -- see :doc:`../analyses/index`). A geodesic searchlight (20 mm radius)
+post-fixation onset, see :doc:`../analyses/index`). A geodesic searchlight (20 mm radius)
 was applied across the cortical surface using MNE-RSA (van Vliet et al., 2025). Visual
 regions of interest (early, lateral, ventral, parietal) were defined following the NSD
 cortical ROI scheme (Allen et al., 2022); frontal regions (dlPFC, FEF, OFC, mPFC, infFC) and

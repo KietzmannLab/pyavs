@@ -10,7 +10,7 @@ ANN-to-MEG encoding analysis, and source-projected fixation event-related fields
 .. important::
 
    This section describes a real figure from an in-preparation manuscript, reproduced here
-   as a *scientific showcase* of what the dataset and pyAVS support -- not as a tutorial to
+   as a *scientific showcase* of what the dataset and pyAVS support, not as a tutorial to
    be followed step by step. The corresponding analysis code lives in
    ``pyavs/scripts/rsa_analysis/``, ``pyavs/scripts/encoding/``, and
    ``pyavs/scripts/meg_viz/compute_source_erp.py`` (research pipelines, not part of the
@@ -31,9 +31,9 @@ formed a model RDM. Neural and model RDMs were compared using Spearman rank corr
 Inter-Subject Reliability
 ------------------------------
 
-The grand-average Spearman correlation between MEG RDMs of held-out subject pairs rises
-rapidly after fixation onset, peaking within about 100-150 ms -- benchmarked against
-an inter-subject noise ceiling computed the same way.
+The grand-average Spearman correlation between MEG RDMs of held-out subject pairs increases
+rapidly after fixation onset and peaks within about 100-150 ms. The benchmark is an
+inter-subject noise ceiling computed the same way.
 
 Layer-Wise Alignment
 -------------------------

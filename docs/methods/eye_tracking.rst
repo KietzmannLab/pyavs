@@ -34,8 +34,8 @@ captioning task (see :doc:`semantic_captioning`) produced an additional 61,624 f
 
 Fixation durations (n = 199,289, top 2% outliers removed) had a median of 254.4 ms (95% CI
 [230.8, 273.6]; IQR 196.0-345.6 ms). Saccade durations (n = 209,541) had a median of 25.2 ms
-(95% CI [23.4, 28.0]; IQR 14.2-35.0 ms) -- both consistent with established values for free
-viewing of natural scenes.
+(95% CI [23.4, 28.0]; IQR 14.2-35.0 ms). Both are consistent with established values for
+free viewing of natural scenes.
 
 Loading Eye-Tracking Data
 ------------------------------

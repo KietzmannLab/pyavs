@@ -1,8 +1,8 @@
 Semantic Captioning Task
 =============================
 
-To encourage active viewing that serves scene understanding -- and to link gaze behavior to
-memory-based report -- participants were asked to verbally describe the preceding scene
+To encourage active viewing that serves scene understanding, and to link gaze behavior to
+memory-based report, participants were asked to verbally describe the preceding scene
 (in German) on 25% of trials (see :doc:`stimuli` for the trial-selection details).
 
 Caption Quality
@@ -24,8 +24,8 @@ classified each fixation target (n = 45,193 per rater; 5 subjects, 1,020 scenes)
 referenced in the caption of the same participant ("self"), in the caption of another
 participant only ("other"), or absent from all captions. On average across raters, 82.81% +/- 12.53%
 (mean +/- SD) of fixation targets were classified as "self", 13.06% +/- 12.91% as "other",
-and 4.13% +/- 0.38% as absent -- indicating that most fixated content was subsequently
-reported by the same participant.
+and 4.13% +/- 0.38% as absent. Most fixated content was therefore later reported by the
+same participant.
 
 Using This With pyAVS
 --------------------------

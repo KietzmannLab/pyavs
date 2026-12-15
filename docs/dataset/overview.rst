@@ -1,8 +1,8 @@
 Dataset Structure
 ======================
 
-This page describes the layout of the public AVS release -- what each directory holds, how
-files are named, and what is deliberately not included. For how to get the data, see
+This page describes the layout of the public AVS release. It covers what each directory
+holds, how files are named, and what is deliberately not included. For how to get the data, see
 :doc:`../data_access`; for data-quality caveats, see :doc:`known_issues`.
 
 Top-Level Layout
@@ -12,7 +12,7 @@ Top-Level Layout
 
    avs-public/
    ├── manifest.tsv                       # every file: category, path, size
-   ├── stimuli/                           # no scene JPEGs -- see "Stimuli" below
+   ├── stimuli/                           # no scene JPEGs, see "Stimuli" below
    │   ├── annotations/
    │   │   ├── coco_objects/              # MS-COCO instance masks, per scene
    │   │   └── cocostuff/                 # COCO-Stuff masks, per scene
@@ -53,7 +53,7 @@ The release tree as built is **22,488 files, 663.1 GiB**. Five categories accoun
    * - Preprocessed eye tracking (``derivatives/pyavs/.../eyetrack``)
      - 1.7 GiB
 
-Everything else -- stimuli, annotations, behavioural logs, ICA solutions, the anatomy tier --
+Everything else (stimuli, annotations, behavioural logs, ICA solutions, the anatomy tier)
 together comes to roughly 1.8 GiB. If you do not need raw MEG or the precomputed epochs, a
 usable working subset is small.
 
@@ -102,8 +102,8 @@ The :mod:`pyavs.utils.derivatives` module encodes the derivative naming conventi
 BIDS-Inspired, Not BIDS-Valid
 ----------------------------------
 
-The release borrows the directory grammar of BIDS -- ``sub-<label>/ses-<label>/<datatype>/`` with a
-``derivatives/`` tree -- but it is **not a BIDS-validated dataset** and does not ship the
+The release borrows the directory grammar of BIDS (``sub-<label>/ses-<label>/<datatype>/``
+with a ``derivatives/`` tree), but it is **not a BIDS-validated dataset** and does not ship the
 sidecar JSON/TSV files a validator would require. Do not point a BIDS tool at it and expect it
 to parse.
 
@@ -111,7 +111,7 @@ The main consequence for users is in the file names: **raw files keep the names 
 written with by the acquisition systems** (``as01b03.fif``, ``as1_1_0.EDF``), while everything
 pyAVS produced uses BIDS-style entity names (``sub-01_ses-02_task-avs_run-03_raw-sss.fif``).
 Directories are reorganized. Filenames were deliberately left alone so that released files stay
-byte-identical to -- and traceable to -- the originals. BIDS-conformant renaming was considered
+byte-identical and traceable to the originals. BIDS-conformant renaming was considered
 and deferred.
 
 Session Composition
@@ -121,15 +121,15 @@ Runs per session are **not constant**:
 
 - **ses-01: 10 task runs.** ses-02 -- ses-10: **14 task runs** each.
 - Each run is a block of **30 trials** (one scene per trial), so a participant completes
-  ``30 x (10 + 9 x 14) = 4,080`` trials -- one per scene in the stimulus set.
+  ``30 x (10 + 9 x 14) = 4,080`` trials, one per scene in the stimulus set.
 - Every session also has **2 empty-room recordings**, one before and one after the
-  task (``...b.fif`` / ``...d.fif``). One is missing -- see :doc:`known_issues`.
+  task (``...b.fif`` / ``...d.fif``). One is missing (see :doc:`known_issues`).
 
 Raw Data (``sub-0X/``)
 ---------------------------
 
 ``anat/``
-   ``T1.mgz`` -- the individual structural MRI, **defaced**. One per participant.
+   ``T1.mgz`` is the individual structural MRI, **defaced**. One per participant.
 
 ``ses-0Y/meg/``
    Unprocessed MEG as written by the Elekta Neuromag TRIUX, one FIF per run
@@ -137,24 +137,24 @@ Raw Data (``sub-0X/``)
    (204 gradiometers, 102 magnetometers) at 1000 Hz. See :doc:`../methods/meg_acquisition`.
 
 ``ses-0Y/eyetrack/``
-   The native EyeLink ``.EDF`` plus its three standard exports -- ``*_events.parquet``
+   The native EyeLink ``.EDF`` plus its three standard exports: ``*_events.parquet``
    (fixations/saccades/blinks), ``*_messages.parquet`` (experiment messages and triggers) and
    ``*_samples.parquet`` (the 1000 Hz gaze/pupil sample stream). Named
    ``as{subject}_{session}_{index}``, where the trailing index identifies the recording
    segment within the session. It is ``0`` when eye tracking ran from the first block of the
    session. A session where the tracker was restarted mid-session carries more than one segment
    (sub-04, ses-04), and one where early blocks were lost starts at a non-zero index
-   (sub-03, ses-02) -- both are documented in :doc:`known_issues`.
+   (sub-03, ses-02). Both are documented in :doc:`known_issues`.
 
 ``ses-0Y/beh/``
    Experiment logs written by the presentation script: ``as_exp_data_*.parquet`` (with
    ``_archive_S`` / ``_archive_T`` companions), the transcribed caption logs
    (``explog_transcribed_*.parquet``, including a COCO-category-coded variant), and
    ``transcription_data/*.json``, one JSON per transcribed caption trial. **Speech audio
-   (``.wav``) is not released** -- only the transcriptions. Two transcription variants ship:
+   (``.wav``) is not released**, only the transcriptions. Two transcription variants ship:
    ``explog_transcribed_automated_*`` (raw automated speech-to-text output, unreviewed) and
-   ``explog_transcribed_corrected_*`` (manually corrected and verified by the AVS team) --
-   prefer the ``corrected`` variant for any analysis that needs high-quality transcriptions.
+   ``explog_transcribed_corrected_*`` (manually corrected and verified by the AVS team).
+   Prefer the ``corrected`` variant for any analysis that needs high-quality transcriptions.
 
 Derivatives (``derivatives/pyavs/``)
 -----------------------------------------
@@ -162,12 +162,12 @@ Derivatives (``derivatives/pyavs/``)
 Produced by pyAVS; regenerable from the raw data with the package.
 
 ``ses-0Y/meg/``
-   - ``..._run-XX_raw-sss.fif`` -- per-run Maxwell-filtered (SSS) MEG, including the two
+   - ``..._run-XX_raw-sss.fif`` holds per-run Maxwell-filtered (SSS) MEG, including the two
      empty-room recordings (``task-noise_recording-{b,d}_raw-sss.fif``).
-   - ``..._annotations-{scene,microphone,caption}.fif`` -- annotation-only FIFs carrying the
+   - ``..._annotations-{scene,microphone,caption}.fif`` are annotation-only FIFs carrying the
      event structure for the three recording types, small and separable from the data.
-   - ``..._ica.fif``, ``..._ica-exclusions.json``, ``..._ica-et-scores.parquet`` -- the fitted ICA
-     solution, the components marked for exclusion, and the gaze-correlation scores that
+   - ``..._ica.fif``, ``..._ica-exclusions.json`` and ``..._ica-et-scores.parquet`` hold the
+     fitted ICA solution, the components marked for exclusion, and the gaze-correlation scores that
      identified the ocular components. **ICA is shipped fitted but not applied**, so you can
      inspect or override the exclusions; :func:`pyavs.apply_precomputed_ica` applies them. See
      :doc:`../methods/meg_preprocessing` for the exclusion criterion and how components were
@@ -183,7 +183,7 @@ Produced by pyAVS; regenerable from the raw data with the package.
       sub-01_ses-01_fixation_metadata.parquet
       sub-01_ses-01_saccade_metadata.parquet
 
-   ``_scene_`` means "recorded during the scene-viewing task" -- **not** scene-onset-locked.
+   ``_scene_`` means "recorded during the scene-viewing task", **not** scene-onset-locked.
    These epochs are locked to eye movements, not to stimulus onset. No scene-onset-locked
    epochs are shipped. You can build them from the SSS runs and the scene annotations with
    :class:`pyavs.AVSComposer`.
@@ -204,12 +204,12 @@ Produced by pyAVS; regenerable from the raw data with the package.
    ``*_pre`` / ``*_post`` neighbour columns), trial bookkeeping (``subject``, ``session``,
    ``trial``, ``block``, ``trial_per_block``, ``sceneID``, ``time_in_trial``, ``caption_task``,
    ``recording``), and the fixated object (``object_label``, ``object_id``) derived by
-   intersecting gaze position with the COCO-Stuff masks in ``stimuli/annotations/`` -- see
-   :doc:`../methods/object_labeling`.
+   intersecting gaze position with the COCO-Stuff masks in ``stimuli/annotations/`` (see
+   :doc:`../methods/object_labeling`).
 
    Because ``sceneID`` and ``object_label`` are plain columns, cross-subject queries ("every
    fixation on scene X", "every fixation on a *person*") reduce to concatenating the 50
-   per-session metadata tables and filtering -- no MEG data needs to be touched until you know
+   per-session metadata tables and filtering. No MEG data needs to be touched until you know
    which epochs you want.
 
 ``ses-0Y/eyetrack/``
@@ -234,30 +234,30 @@ Anatomy (``derivatives/freesurfer/``)
 
 Per participant it contains:
 
-- ``bem/sub-0X_oct6-src.fif`` -- the ``oct6`` cortical source space (8,196 sources).
-- ``bem/sub-0X-bem-sol.fif`` -- single-shell (inner skull) BEM solution.
-- ``bem/sub-0X-fwd.fif`` -- the precomputed forward solution.
-- ``mri/transforms/sub-0X-trans.fif`` -- the MEG--MRI coregistration.
-- ``surf/{lh,rh}.{white,pial,inflated,sphere.reg,curv,sulc}`` -- cortical surfaces;
+- ``bem/sub-0X_oct6-src.fif`` is the ``oct6`` cortical source space (8,196 sources).
+- ``bem/sub-0X-bem-sol.fif`` is the single-shell (inner skull) BEM solution.
+- ``bem/sub-0X-fwd.fif`` is the precomputed forward solution.
+- ``mri/transforms/sub-0X-trans.fif`` is the MEG--MRI coregistration.
+- ``surf/{lh,rh}.{white,pial,inflated,sphere.reg,curv,sulc}`` are the cortical surfaces.
   ``sphere.reg`` is what drives morphing to ``fsaverage``.
-- ``label/`` -- 457 files: the FreeSurfer parcellations (``aparc``, ``a2009s``, ``DKTatlas``,
-  ``BA_exvivo``) as ``.annot``/``.ctab`` plus the individual ``.label`` files.
+- ``label/`` holds 457 files: the FreeSurfer parcellations (``aparc``, ``a2009s``,
+  ``DKTatlas``, ``BA_exvivo``) as ``.annot``/``.ctab`` plus the individual ``.label`` files.
 
 You supply ``fsaverage`` yourself; MNE ships one (:func:`mne.datasets.fetch_fsaverage`).
 
 .. note::
 
-   Only cortex is released. **Scalp and head surfaces are withheld** -- they reconstruct facial
-   geometry and are therefore identifying. This is a privacy decision, not an oversight. See
+   Only cortex is released. **Scalp and head surfaces are withheld**. They reconstruct
+   facial geometry and are therefore identifying. This is a privacy decision, not an oversight. See
    :doc:`known_issues` for what it means in practice.
 
 Stimuli (``stimuli/``)
 ---------------------------
 
-- ``annotations/coco_objects/`` and ``annotations/cocostuff/`` -- per-scene segmentation masks
-  (RLE-encoded JSON, one file per scene) used to assign a category to each fixation.
+- ``annotations/coco_objects/`` and ``annotations/cocostuff/`` hold per-scene segmentation
+  masks (RLE-encoded JSON, one file per scene) used to assign a category to each fixation.
   :func:`pyavs.get_fixated_objects` reads these.
-- ``avs_scenes_all_licenses.parquet`` -- one row per image with its licence and attribution,
+- ``avs_scenes_all_licenses.parquet`` has one row per image with its licence and attribution,
   including the ``coco_url`` from which pyAVS retrieves it. Check this before reproducing any
   scene in a figure: the images come from MS-COCO via the Natural Scenes Dataset and carry
   heterogeneous Flickr licences.
@@ -265,7 +265,7 @@ Stimuli (``stimuli/``)
 .. important::
 
    **The scene images themselves are not released.** The 4,080 presented stimuli are crops of
-   MS-COCO photographs whose upstream Flickr licences do not permit redistribution -- 1,308
+   MS-COCO photographs whose upstream Flickr licences do not permit redistribution. 1,308
    carry NoDerivs terms and 2,803 carry NonCommercial terms, leaving 1,081 under plain CC BY,
    CC BY-SA, or "no known copyright restrictions". pyAVS reconstructs them instead, fetching
    each original from its ``coco_url`` and reapplying the presentation transform. No manual
@@ -307,7 +307,7 @@ File Formats
    * - Eye tracking (native)
      - EyeLink ``.EDF``
    * - Tabular data
-     - Parquet -- gaze events/samples, epoch metadata, behavioural logs, licence table
+     - Parquet (gaze events/samples, epoch metadata, behavioural logs, licence table)
    * - Scene annotations
      - JSON (RLE-encoded masks)
    * - Scenes
@@ -320,7 +320,7 @@ the same call shape as ``read_csv``.
 
 The reason is the gaze sample streams: dense numeric time series at 1000 Hz are the worst case
 for row-oriented text and the best case for columnar storage. They account for nearly all of
-the ~80 GiB the conversion saved -- the two eye-tracking categories dropped from 86.0 GiB as
+the ~80 GiB the conversion saved. The two eye-tracking categories dropped from 86.0 GiB as
 CSV to 7.0 GiB as Parquet. Beyond size, Parquet carries an embedded schema, so dtypes no longer
 have to be re-guessed on every read, and it supports reading one column or one row group
 without pulling the whole file.
@@ -342,20 +342,20 @@ Deliberate exclusions, with the reasoning:
 
 - **Session-level concatenated/annotated MEG raws.** Only per-run SSS files ship. The
   session-level ``*_raw-concatenated.fif`` / ``*_raw-annotated.fif`` are reconstructible from
-  the per-run SSS files plus the small ``annotations-*.fif`` files, which do ship -- at a
+  the per-run SSS files plus the small ``annotations-*.fif`` files, which do ship, at a
   saving of roughly 80 GB. :class:`pyavs.AVSComposer` rebuilds them.
 - **Microphone-locked (``mic_on``) epochs.** Only ``fixation_scene`` and ``saccade_scene``
   epochs ship. Other event-locked epochs can be computed from the released SSS runs and
   annotations.
 - **Speech audio (``.wav``).** Voice is identifying, so the transcriptions ship instead.
 - **Scalp/head surfaces** (``*-head*.fif``, ``*.seghead``) and non-defaced or additional MRI
-  volumes -- facial geometry.
+  volumes. These carry facial geometry.
 - **Volumetric source spaces and forward solutions**, FreeSurfer ``stats/``/``scripts/``, and
   intermediate reconstruction artifacts not used by any pyAVS pipeline.
-- **Higher-tier derivatives** -- pupil dynamics, UMAP embeddings, ANN embeddings, fixation
+- **Higher-tier derivatives**: pupil dynamics, UMAP embeddings, ANN embeddings, fixation
   crops. These are analysis products, reproducible from what ships. Several are demonstrated
   in :doc:`../analyses/index`.
-- **Non-release participants** -- pilot and test recordings.
+- **Non-release participants** (pilot and test recordings).
 
 Modality-Specific Loading
 ------------------------------

@@ -20,6 +20,6 @@ Full script:
 See Also
 --------
 
-- :doc:`source_reconstruction_examples` -- the full pipeline this feeds into
-- :doc:`../api/source` -- :func:`~pyavs.source.filters.compute_cross_session_data_covariance`
+- :doc:`source_reconstruction_examples`: the full pipeline this feeds into
+- :doc:`../api/source`: :func:`~pyavs.source.filters.compute_cross_session_data_covariance`
   and :func:`~pyavs.source.filters.compute_per_session_lcmv_filters` API reference

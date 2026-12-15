@@ -30,7 +30,7 @@ Data Validation
 Derivatives Path Conventions
 ----------------------------------
 
-BIDS derivatives path/naming conventions -- see :doc:`../dataset/overview`.
+BIDS derivatives path/naming conventions. See :doc:`../dataset/overview`.
 
 .. automodule:: pyavs.utils.derivatives
    :members:

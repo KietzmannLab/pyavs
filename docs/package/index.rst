@@ -1,7 +1,7 @@
 Python Package
 ==================
 
-pyAVS is the Python package for loading and preprocessing the AVS dataset -- MEG, eye
+pyAVS is the Python package for loading and preprocessing the AVS dataset: MEG, eye
 tracking, and structural MRI, ported from the analysis pipelines behind the AVS dataset
 paper into a documented, reusable library.
 
@@ -17,13 +17,13 @@ paper into a documented, reusable library.
 Three Steps: Configure, Compose, Analyze
 ---------------------------------------------
 
-1. **Configure** -- point pyAVS at your local copy of the dataset once, with
+1. **Configure.** Point pyAVS at your local copy of the dataset once, with
    :func:`pyavs.set_data_path` or the ``pyavs configure`` CLI command (see
    :doc:`../installation`).
-2. **Compose** -- use :class:`~pyavs.preprocessing.composer.AVSComposer` (see
+2. **Compose.** Use :class:`~pyavs.preprocessing.composer.AVSComposer` (see
    :doc:`composer_guide`) to load MEG data, run ICA/filtering, and align eye-tracking events
    into epoched MEG data with rich metadata.
-3. **Analyze** -- source-reconstruct, extract ROI/population codes, or hand epochs off to
+3. **Analyze.** Source-reconstruct, extract ROI/population codes, or hand epochs off to
    your own analysis code. See :doc:`../tutorials/index` and :doc:`../examples/index` for
    worked examples across preprocessing, source reconstruction, object detection, and
    configuration/reproducibility.

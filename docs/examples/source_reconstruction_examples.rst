@@ -17,7 +17,7 @@ real AVS data and runs standalone:
    :language: python
    :lines: 1-23
 
-The core reconstruction step is a two-call sequence -- compute beamformer filters, then
+The core reconstruction step is a two-call sequence. Compute beamformer filters, then
 apply them:
 
 .. literalinclude:: ../../examples/simple_source_reconstruction.py
@@ -49,10 +49,10 @@ them to the current epochs of the session:
 
 Note that this uses :func:`~pyavs.source.filters.load_or_compute_lcmv_filters` (which wraps
 :func:`~pyavs.source.filters.compute_cross_session_data_covariance` and
-:func:`~pyavs.source.filters.compute_per_session_lcmv_filters` -- see
-:doc:`compute_cross_session_filters` for computing those filters as a standalone step) and
+:func:`~pyavs.source.filters.compute_per_session_lcmv_filters`, with
+:doc:`compute_cross_session_filters` covering those filters as a standalone step) and
 :func:`~pyavs.source.filters.apply_lcmv_to_epochs`, not the lower-level
-:func:`~pyavs.source.reconstruction.apply_beamformer` shown above -- the per-session-filter
+:func:`~pyavs.source.reconstruction.apply_beamformer` shown above. The per-session-filter
 route is what the real pipeline uses when filters need to be shared/reused across a session,
 while ``apply_beamformer`` is the more direct call for a one-off epochs/forward/filters triple.
 
@@ -100,11 +100,11 @@ condition-averaged population codes:
 See Also
 --------
 
-- :doc:`../tutorials/source_reconstruction_population_codes` -- narrative tutorial covering
+- :doc:`../tutorials/source_reconstruction_population_codes`: narrative tutorial covering
   this same pipeline end to end
-- :doc:`../api/source` -- full API documentation for forward modeling, beamforming, and ROI
+- :doc:`../api/source`: full API documentation for forward modeling, beamforming, and ROI
   extraction
-- :doc:`compute_cross_session_filters` -- computing shared LCMV filters across a subject's
-  sessions
-- :doc:`../package/composer_guide` -- AVSComposer, the recommended entry point for
+- :doc:`compute_cross_session_filters`: computing shared LCMV filters across the sessions
+  of one subject
+- :doc:`../package/composer_guide`: AVSComposer, the recommended entry point for
   MEG + eye-tracking loading used by ``compute_population_codes_example.py``

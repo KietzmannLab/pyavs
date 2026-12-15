@@ -20,5 +20,5 @@ For a walkthrough against real (rather than synthetic/demo) eye-tracking data, s
 See Also
 --------
 
-- :doc:`../api/scenes` -- :mod:`pyavs.scenes.objects`, :mod:`pyavs.scenes.cocostuff_classes`
+- :doc:`../api/scenes`: :mod:`pyavs.scenes.objects`, :mod:`pyavs.scenes.cocostuff_classes`
   API reference

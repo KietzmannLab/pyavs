@@ -16,7 +16,7 @@ Basic Installation
 Install from GitHub
 ~~~~~~~~~~~~~~~~~~~
 
-pyAVS is **not yet published on PyPI** -- ``pip install pyavs`` will not work. Install
+pyAVS is **not yet published on PyPI**, so ``pip install pyavs`` will not work. Install
 directly from the repository:
 
 .. code-block:: bash

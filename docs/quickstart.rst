@@ -7,7 +7,7 @@ This guide covers the core pyAVS workflows. It shows how to:
 - Load eye-tracking data, MEG data, or both together
 - Retrieve the scene images, which pyAVS reconstructs on demand rather than shipping
 - Apply source reconstruction to sensor-space epochs
-- Run common tasks -- preprocessing, epoching, source reconstruction, batch jobs -- from the CLI
+- Run common tasks from the CLI (preprocessing, epoching, source reconstruction, batch jobs)
 - Structure single- and multi-subject analyses
 - Visualize MEG and eye-tracking data
 
@@ -15,8 +15,8 @@ This guide covers the core pyAVS workflows. It shows how to:
 
    To run the code instead of reading it, `open the interactive Colab quickstart
    <https://colab.research.google.com/github/KietzmannLab/pyavs/blob/main/examples/pyavs_colab_quickstart.ipynb>`__
-   -- a ~15 minute, no-install walkthrough of raw MEG + eye tracking + a
-   fixation-locked MEG comparison on one subject/session. The static source is at
+   and work through it there. It is a ~15 minute, no-install walkthrough of raw MEG + eye
+   tracking + a fixation-locked MEG comparison on one subject/session. The static source is at
    :doc:`examples/index` / ``examples/pyavs_colab_quickstart.ipynb`` in the repository.
 
 Setup
@@ -47,14 +47,14 @@ optional. No manual staging, AWS account, or credentials are required:
 
    avs = pyavs.open_remote()
 
-   # Same call signatures as the local loaders below -- each fetches what it
+   # Same call signatures as the local loaders below. Each fetches what it
    # needs from S3 on first use, caching locally (~/.cache/pyavs/kietzmannlab-avs
    # by default) so reruns skip the network.
    raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)
    explog = avs.load_experiment_log(subject_id=1, session=1)
    epochs = avs.load_epochs(subject_id=1, session=1, event_type='fixation_scene')
 
-All 5 subjects and all 10 sessions each are live -- see :doc:`data_access` for the full
+All 5 subjects and all 10 sessions each are live. See :doc:`data_access` for the full
 breakdown, including content-indexed epoch queries (e.g. "every fixation on a dog") via
 ``avs.epochs(...).where(...)``. The rest of this guide
 uses the local, ``set_data_path``-based API, but every example below also works against
@@ -169,8 +169,8 @@ Complete MEG and eye tracking workflow:
 Source Reconstruction
 ~~~~~~~~~~~~~~~~~~~~~
 
-Perform source-level analysis. Forward models ship precomputed with the released dataset --
-one per subject, under ``derivatives/freesurfer/`` -- so :func:`pyavs.load_forward_model`
+Perform source-level analysis. Forward models ship precomputed with the released dataset,
+one per subject under ``derivatives/freesurfer/``, so :func:`pyavs.load_forward_model`
 finds them automatically. See :doc:`methods/source_reconstruction` for how they were built.
 
 .. code-block:: python
@@ -329,7 +329,7 @@ Advanced MEG-ET Integration
    # Load eye tracking events
    eye_events = subject_data['eye_events']
 
-   # Create precisely time-locked epochs -- returns (epochs, epochs_dataframe)
+   # Create precisely time-locked epochs, returns (epochs, epochs_dataframe)
    aligned_epochs, aligned_epochs_df = pyavs.create_et_event_epochs(
        meg_raw,
        eye_events,

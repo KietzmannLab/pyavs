@@ -19,7 +19,7 @@ Session-Level Issues
 - **sub-04, ses-04**: this session was re-recorded after an MEG acquisition server crash
   interrupted the original recording. Eye tracking therefore ships as **two** segments,
   ``as4_4_0`` and ``as4_4_12``. As a result sub-04 viewed the session-4 stimulus set twice
-  (once in the interrupted recording, once in the repeat) -- analyses that assume each scene
+  (once in the interrupted recording, once in the repeat). Analyses that assume each scene
   is viewed once per subject should account for this.
 - **sub-05, ses-01**: the *after* empty-room recording is missing (only ``as05ab.fif``, the
   before-session recording, exists). Noise covariance for this session can only be estimated
@@ -38,7 +38,7 @@ Not data-quality problems, but points that commonly cause confusion.
   the transform and what it does and does not reproduce.
 - **``_scene_`` in epoch filenames does not mean scene-onset-locked.** It means "recorded
   during the scene-viewing task". ``fixation_scene`` and ``saccade_scene`` epochs are locked
-  to eye movements. No stimulus-onset-locked epochs are shipped -- build them from the SSS
+  to eye movements. No stimulus-onset-locked epochs are shipped. Build them from the SSS
   runs and the scene annotations if you need them.
 - **ICA is shipped fitted but not applied.** The released SSS files still contain ocular
   components. Apply the shipped solution with :func:`pyavs.apply_precomputed_ica`, or review
@@ -57,13 +57,13 @@ Source Reconstruction Caveats
 - **sub-05's forward solution has 8,195 sources, not 8,196** like the other four
   participants. One source was dropped by the 5 mm minimum-distance criterion when the
   forward model was originally computed. This is a property of the data, not a packaging
-  artifact -- code that assumes an identical source count across participants (e.g.
+  artifact. Code that assumes an identical source count across participants (e.g.
   pre-allocating a subject x source array) will break on sub-05.
 - **No scalp or head surfaces are released.** They reconstruct facial geometry and are
   therefore identifying. Consequences: you cannot recompute the coregistration from scratch,
   rebuild a multi-shell BEM, or plot a head/scalp surface. Use the shipped
   ``sub-0X-trans.fif``, ``sub-0X-bem-sol.fif`` (single-shell, inner skull) and
-  ``sub-0X-fwd.fif`` instead -- everything pyAVS's source pipeline needs is present. See
+  ``sub-0X-fwd.fif`` instead. Everything the source pipeline of pyAVS needs is present. See
   :doc:`../methods/source_reconstruction`.
 
 Fixed in pyAVS (Handled Automatically)

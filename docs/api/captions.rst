@@ -2,12 +2,12 @@ Captions (pyavs.captions)
 ==============================
 
 Loading transcribed participant captions and official MS-COCO captions, and computing
-multilingual caption embeddings -- see :doc:`../methods/semantic_captioning`.
+multilingual caption embeddings. See :doc:`../methods/semantic_captioning`.
 
 .. note::
 
    Like :mod:`pyavs.scenes.embeddings`, this module is intentionally **not** re-exported
-   from top-level ``pyavs`` -- it is imported directly by the scripts that use it (e.g.
+   from top-level ``pyavs``. It is imported directly by the scripts that use it (e.g.
    ``captions/analyze_caption_similarity.py``), not part of the core top-level API surface.
 
 Loading Captions

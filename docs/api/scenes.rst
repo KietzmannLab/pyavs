@@ -57,7 +57,7 @@ ANN Embeddings for Fixation Crops
 .. note::
 
    Unlike the rest of ``pyavs.scenes``, this submodule and :mod:`pyavs.captions` are
-   intentionally **not** re-exported from top-level ``pyavs`` -- they're submodule-only
+   intentionally **not** re-exported from top-level ``pyavs``. They are submodule-only
    utilities used directly by the scripts that need them (e.g.
    ``compute_fixation_embeddings.py``), not part of the core top-level API surface.
 

@@ -9,8 +9,8 @@ Remote Access (pyavs.remote)
 
 ``AVSRemote`` mirrors the local loaders (:func:`pyavs.load_meg_raw`,
 :func:`pyavs.load_experiment_log`, etc.): each method fetches the file(s) it needs from S3 into
-a local cache, then delegates to the existing loader function unchanged -- "the same loaders, a
-different byte source."
+a local cache, then delegates to the existing loader function unchanged. The loaders are the
+same, only the byte source differs.
 
 Client
 ------

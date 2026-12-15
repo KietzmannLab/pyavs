@@ -43,7 +43,7 @@ What Is AVS?
 .. note::
 
    AVS is described in Sulewski, Amme, König, Hebart & Kietzmann (2026), currently available
-   as a preprint (arXiv:2609.01055) -- see :doc:`reference/citation`. The summary below is
+   as a preprint (arXiv:2609.01055). See :doc:`reference/citation`. The summary below is
    drawn from the abstract of that paper.
 
 Existing neuroimaging datasets of this scale rely on passive viewing with enforced central

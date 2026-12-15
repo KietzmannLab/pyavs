@@ -5,7 +5,7 @@ License
 -----------
 
 The AVS dataset is released under `CC BY 4.0 (Creative Commons Attribution 4.0 International)
-<https://creativecommons.org/licenses/by/4.0/>`_ -- see :doc:`license` for the full text. You
+<https://creativecommons.org/licenses/by/4.0/>`_. See :doc:`license` for the full text. You
 are free to use, adapt, and redistribute the data, including for commercial purposes, provided
 you give appropriate attribution.
 

@@ -3,7 +3,7 @@ Source Reconstruction and Population Codes
 
 This tutorial explains the concepts behind pyAVS's source reconstruction pipeline and
 where to find the runnable code for each step. For copy-pasteable code, see
-:doc:`../examples/source_reconstruction_examples` -- this page focuses on *why* each step
+:doc:`../examples/source_reconstruction_examples`. This page focuses on *why* each step
 exists and how the pieces fit together.
 
 Why Beamforming?
@@ -18,15 +18,15 @@ fixation ERFs described in :doc:`../analyses/index` and in the Methods section
 
 The pipeline has three stages:
 
-1. **Forward modeling** -- :func:`pyavs.create_bem_model`, :func:`pyavs.create_source_space`,
+1. **Forward modeling.** :func:`pyavs.create_bem_model`, :func:`pyavs.create_source_space`,
    :func:`pyavs.setup_coregistration`, :func:`pyavs.load_forward_model` combine a subject's
    structural MRI (FreeSurfer reconstruction) and MEG sensor geometry into a forward solution:
    how activity at each cortical location would project onto each sensor.
-2. **Filter computation** -- :func:`pyavs.compute_beamformer_filters` (or, for filters shared
+2. **Filter computation.** :func:`pyavs.compute_beamformer_filters` (or, for filters shared
    across a session, :func:`~pyavs.source.filters.compute_per_session_lcmv_filters`) inverts
    that relationship given a data covariance estimate, producing a spatial filter per source
    location.
-3. **Application and summarization** -- the filters are applied to epoched data
+3. **Application and summarization.** The filters are applied to epoched data
    (:func:`pyavs.apply_source_reconstruction` or
    :func:`~pyavs.source.reconstruction.apply_beamformer`) to get per-epoch source-space data,
    which can then be summarized within regions of interest
@@ -49,12 +49,12 @@ applied within the full population-code pipeline.
 From Source Data to Population Codes
 ----------------------------------------
 
-Raw source-reconstructed data has shape ``(n_epochs, n_sources, n_times)`` -- one value per
+Raw source-reconstructed data has shape ``(n_epochs, n_sources, n_times)``, one value per
 cortical source location, per timepoint, per epoch. Two further steps make this usable for
 encoding/RSA-style analyses:
 
 - **ROI extraction** (:func:`pyavs.extract_roi_data`) reduces the source dimension by
-  averaging (or otherwise summarizing) within named regions -- e.g. early visual cortex,
+  averaging (or otherwise summarizing) within named regions, for example early visual cortex,
   via the Glasser atlas (:func:`pyavs.get_glasser_roi_labels`) or the FreeSurfer-based
   scheme (:func:`pyavs.get_roi_labels`).
 - **Population codes** (:func:`pyavs.compute_population_codes`) further average within a
